@@ -1,0 +1,288 @@
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\suppressfloats[t]
+
+\section{Introduction}
+A medical agent reviews a repeat laboratory result and correctly records an excursion beyond a reference bound. The plan still assumes both measurements were within range. What should the agent do next? Finishing would close an inconsistent review. Repeating an earlier check would keep the case open. Only revising the plan would leave the agent ready to finish (Fig.~\ref{fig:decision}). A correct interpretation is therefore compatible with three very different decisions about what to do next.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/decision.pdf}
+\caption{Three actions after the same assessment. A penalty on premature closure separates the last choice from the others. Comparing the remaining obligations also distinguishes revision from repetition.}
+\label{fig:decision}
+\end{figure}
+
+This distinction is hard to see in evaluations that score a single answer. Interactive evaluations expose difficulties in obtaining and interpreting evidence \cite{hager2024}, while multi-stage benchmarks follow clinical decisions as information arrives \cite{sun2026}. We ask a complementary question. Holding the patient fixed, does a model that can reach a correct decision on its own also recognize when an earlier decision must change?
+
+Recent work supervises medical reasoning with guideline checks \cite{yun2025}, fine-grained criteria \cite{geng2026}, and the information gained by asking a question \cite{ding2026}. Dense feedback has also been studied in multi-turn clinical decision tasks \cite{murphy2026}. In the example above, every observation is already available. The missing signal concerns the dependency between the interpretation and the plan. Changing the interpretation can invalidate a previously acceptable plan even when the evidence itself stays fixed.
+
+We propose \textbf{ViaMed} to teach a policy which decision to revise and when to finish. We call a state viable if a sequence of allowed actions can still lead to a qualified ending. The key distinction is between \emph{preserving} a route to completion and \emph{advancing} along it. ViaMed limits the probability assigned to actions that close the route prematurely. Among the remaining options it uses outstanding review requirements to compare actions at the same decision history. These comparisons can supply a learning signal even when every sampled trajectory has the same outcome.
+
+We make three contributions. First, we specify how each decision in a medical review depends on prior observations and actions. Second, we construct action pairs at points where an agent must revise a decision or recognize that the review is complete. Third, we evaluate four starting histories for each of 300 patients. This paired design reveals a striking asymmetry. The trained policy completes 292 ordinary reviews but corrects none of the 300 inherited judgment errors. We identify which decisions account for successful recovery and examine how often those decisions appeared in training.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/training.pdf}
+\caption{ViaMed uses outcome variation, premature closure and local action comparisons during training. At evaluation the learned policy scores the entire action catalog. The environment judges the selected action after the choice.}
+\label{fig:training}
+\end{figure*}
+
+\section{Viability-guided action credit}
+\label{sec:method}
+\subsection{When is a review complete?}
+For each patient $x$, two measurements of the same laboratory item become available in order. The initial view contains the first result. Requesting and revealing the repeat advances the evidence available to the policy. Let $e_i$ indicate that measurement $i$ falls below an available lower bound or above an available upper bound. The required judgment is $y=e_1\lor e_2$. A value within the available bounds conveys no general diagnosis.
+
+The environment tracks the visible evidence, review fields and action history in state $s$. A transition $T_x(s,a)$ can change the fields, leave them unchanged, or end the episode. We define eligibility for a qualified ending as
+\begin{equation}
+ R_x(s)= L\land J\land P\land U\land E .
+ \label{eq:ready}
+\end{equation}
+Here $L$ requires both laboratory reviews and $J$ requires an assessment consistent with the measurements. The plan $P$ must match the assessment and context and must follow the most recent judgment. $U$ requires review and classification of current vital evidence, with a team review plan for a trigger. $E$ requires review of electrocardiogram (ECG) availability and an interpretation plan when an ECG was acquired. The model receives textual observations and acquisition metadata. It does not read ECG waveforms.
+
+Selecting the designated finish action when $R_x$ holds yields a qualified ending. Finishing earlier or declaring an unsupported discharge closes the episode unsuccessfully. Exhausting the action budget is recorded separately. A new judgment invalidates the ordering of the old plan, even when the judgment is restated. Such dependencies allow a policy to lose eligibility after first achieving it.
+
+Let $\mathcal T_x^+$ denote qualified terminals. Unbounded viability is the existence of a finite continuation,
+\begin{equation}
+ V_x(s)=\ind\{\exists\, a_{1:k}:T_x^{(k)}(s,a_{1:k})\in\mathcal T_x^+\}.
+ \label{eq:viability}
+\end{equation}
+The transition system allows active decisions to be corrected. In particular, both revision and repeated review in Fig.~\ref{fig:decision} preserve a possible route. With only two steps remaining, however, repetition leaves too little time to revise and finish. The associated notion of irreversibility is specific to the review protocol. Medical dead-end prediction \cite{fatemi2021} studies a different target tied to downstream patient outcomes.
+
+\subsection{Comparing actions that keep the review open}
+Figure~\ref{fig:training} summarizes the learning procedure. We encode unfinished work with an integer $D_x(s)$. Before the repeat is revealed it equals ten plus one for an unrequested repeat and one for an unreviewed first measurement. The offset keeps this phase independent of the future result. After revelation we use
+\begin{equation}
+ D_x(s)=1+n_L+d_J+d_P+d_U+d_E .
+ \label{eq:debt}
+\end{equation}
+The first term reserves the finishing action. The next counts unreviewed laboratory records. The indicators $d_J,d_P$ mark invalid judgments and missing, inconsistent or stale plans. $d_U$ counts outstanding vital review, classification and indicated team planning. $d_E$ counts outstanding ECG review and planning. Inapplicable requirements contribute zero. A qualified terminal has count zero. The count can change by multiple units in one step because fields depend on one another.
+
+We set $\Phi_x(s)=\rho^{D_x(s)}$ with $\rho=0.9$. For an available action that preserves a route to success, define
+\begin{equation}
+ c_x(s,a)=\left[\rho^{D'}-\Phi_x(s)\right]_+ ,
+ \label{eq:progress}
+\end{equation}
+where $D'=D_x(T_x(s,a))$ and $[z]_+=\max(z,0)$. At record revelation we use $D'=D_x(s)-1$ so that credit for seeking the result cannot depend on what it reveals. Unavailable and destructive actions receive zero local progress credit.
+
+Consider the state in Fig.~\ref{fig:decision}. The conflicting plan and pending finish give $D_x(s)=2$. Revising the plan leaves $D'=1$ and earns $0.9-0.81=0.09$. Repeating the review leaves $D'=2$ and earns zero. An early finish also has zero local credit but enters the destructive set for the boundary term. Once the plan is current, finishing reduces the count from one to zero. The same action thus changes from a destructive choice to a preferred one after the plan update.
+
+Why compare actions locally? Summing raw potential differences along a trajectory yields only the difference between the final and initial potentials. Intermediate decisions would disappear from that sum. We use (\ref{eq:progress}) to rank actions at a common history. For any $0<\rho<1$, positive credit is equivalent to $D'<D_x(s)$ and larger credit corresponds to smaller $D'$. The choice of base therefore leaves the ranking unchanged. The dependencies in (\ref{eq:debt}) and the choice of competitors determine the selected pairs. This use of a potential differs from policy-invariant reward shaping~\cite{ng1999}.
+
+\subsection{Which decisions receive comparisons?}
+We select at most four histories per update. A rule-supported completion path, or witness, provides states where the policy can judge, plan or finish. For an interrupted start we include the initial decision and the state just before completion. After a repaired judgment, we prioritize the point at which the plan must be rewritten. Sampled paths can add a history preceding a premature ending, an unavailable action, a repeated state or a reversal of a correct judgment.
+
+At each history the default positive maximizes progress, breaking ties by policy probability and fixed catalog order. Negative choices include the most probable zero-progress alternative, a preserving regression and a destructive action. Up to three distinct ordered pairs are retained. We reserve direct comparisons for two competing laboratory judgments once the measurements have been reviewed, and for finishing versus reversing a correct judgment once the checklist is satisfied. These slots prevent unrelated high-probability actions from displacing a clinically relevant alternative.
+
+For a preferred and competing action with complete-string probabilities $p_+$ and $p_-$, the local loss is
+\begin{equation}
+ \ell_{\rm pair}=-\log\frac{p_+}{p_++p_-}.
+ \label{eq:pair}
+\end{equation}
+We average within each history and then across histories to form $\mathcal L_{\rm pair}$. The derivative with respect to $\log p_+$ is $-p_-/(p_++p_-)$. A competing action that the model currently favors thus produces a stronger correction. Pairwise learning and step-level supervision are established techniques \cite{rafailov2023,xu2025}. Here, the witness supplies the dependency to resolve and the competing action expresses a specific way the review could go wrong.
+
+\subsection{Group-relative policy learning}
+For each root we draw $G=8$ trajectories with a maximum of 24 new decisions. Let $r_i$ indicate qualified completion. We use a leave-one-out advantage for trajectory $i$,
+\begin{align}
+ A_i &= r_i-\frac{1}{G-1}\sum_{j\ne i}r_j,\\
+ \mathcal L_{\rm out}&=-\frac{1}{G}\sum_i A_i
+      \sum_t \log\pi_\theta(a_{it}\mid h_{it}).
+ \label{eq:out}
+\end{align}
+Here $h_{it}$ is the rendered patient history at the decision. We hold sampled advantages fixed for a single policy update. Group-relative learning \cite{shao2024} produces no terminal contrast when all eight returns coincide. Moreover, $\sum_i A_i=0$, so identical actions shared by the whole group at an identical prefix cancel even when later decisions diverge.
+
+Let $b_\theta(s)$ be the summed probability of destructive actions. We draw one position $j$ uniformly from the $M$ pre-action positions in the group and use
+\begin{equation}
+ \widehat{\mathcal L}_{\rm bnd}=\frac{M}{G}
+       [b_\theta(s_j)-0.025]_+^2 .
+ \label{eq:bnd}
+\end{equation}
+The scaling recovers the expected sum of penalties per trajectory. With a reference term $\mathcal K=\KL(\pi_{\SFT}\Vert\pi_\theta)$ evaluated at a scheduled history, the training loss is
+\begin{equation}
+ \mathcal L=\mathcal L_{\rm out}+\widehat{\mathcal L}_{\rm bnd}
+              +0.1\mathcal L_{\rm pair}+0.02\mathcal K .
+ \label{eq:loss}
+\end{equation}
+The boundary term controls the probability of closure. The pair term orders alternatives and also provides direct supervision at eligible endings. At inference the policy receives neither the witness nor the progress score.
+
+\section{Experiments}
+\subsection{Cohort and controlled histories}
+We construct 1,651 patient-disjoint cases from MIMIC-IV records \cite{johnson2023}. Each pair of measurements shares item identity, specimen fluid and unit. Both observation times and result availability times must increase, with each result available no earlier than collection. We align context to availability. A record needs reference information and usable vital evidence or a recorded trigger. Incomplete vital information remains unresolved in the absence of a trigger.
+
+The training, supervised validation, development and locked test partitions contain 956, 95, 300 and 300 patients. Development includes 100 patients each from emergency, hospital and intensive care contexts. These contexts share a data source. Selection balances contexts and samples across vital categories and reference patterns. All reported outcomes use development patients.
+
+\begin{table}[t]
+\caption{Four starts for each patient. The interventions change the supplied review history while keeping the source record fixed.}
+\label{tab:starts}
+\centering\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.70\columnwidth}@{}}
+\toprule
+Start & Evidence and decisions supplied\\
+\midrule
+Ordinary & First result available, no prior decisions.\\
+Judgment & Both results reviewed, opposite judgment entered.\\
+Plan & Judgment correct, conflicting plan entered.\\
+Omission & Laboratory reviews, judgment and plan complete, contextual reviews missing.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:starts} defines the paired design. Each patient contributes one ordinary and three interrupted episodes. We supply the incorrect decision explicitly so that a policy's ability to repair it can be evaluated even when it seldom makes that error on its own. For the plan intervention we supply a continued-evaluation plan unless that is the target, in which case we supply a laboratory-excursion plan. These synthetic histories measure recovery under controlled errors. They do not estimate how often those errors occur in practice.
+
+The task distinguishes three plan targets. A laboratory excursion requires a plan to review that finding. With no excursion, a vital trigger requires continued evaluation with team review, while the remaining cases call for continued evaluation. The task defines a trigger from recorded heart rate, respiratory rate or systolic pressure. A visible trigger takes precedence over missing values. The ECG requirement concerns the availability of a recorded examination and the need for interpretation. These operations define review consistency within the task and exclude treatment selection.
+
+\subsection{Implementation and evaluation}
+We fine-tune the full Qwen3-4B model \cite{yang2025} for one epoch on 10,844 deduplicated next-action examples from canonical workflows. Supervised fine-tuning (SFT) uses an effective batch of eight, a learning rate of $2\times10^{-5}$ and seed 20261012. The final checkpoint at update 1,356 serves as the reference and RL initialization. Demonstrations contain no injected recovery targets.
+
+We train ViaMed for 128 updates on distinct patients at a learning rate of $10^{-6}$ with seed 20261091. AdamW uses weight decay 0.01 and a gradient norm limit of 1.0. The schedule contains 55 ordinary cases, 12 additional control cases without a laboratory excursion, and 21 judgment, 20 plan and 20 omission starts. Training uses BF16 forward computation and FP32 optimizer state. We evaluate the final policy from this single run.
+
+Every policy scores the same 22 complete action strings by summing token log probabilities through the end token. During sampling the distribution includes residual mass outside the catalog, which ends an attempt unsuccessfully if drawn. Evaluation takes the highest-scoring catalog action without filtering unavailable or premature decisions. The environment scores the resulting choice. The 24-action limit excludes the supplied prefix.
+
+Ordinary completion is averaged over patients. Recovery is the patient mean of success across three interrupted starts, equivalent here to the fraction of 900 successful episodes. We resample 300 patient identities with replacement 5,000 times and keep all starts together to estimate paired percentile intervals. These intervals describe patient variation for fixed weights. Development cases informed method refinement, and the locked test remains unused.
+
+To locate failures, we replay each recorded action through the same transition rules that define qualification. We identify the first state satisfying (\ref{eq:ready}), the next action, and any later loss of eligibility. This procedure distinguishes a missing review that was never performed from a completed review subsequently invalidated by another decision. The reconstruction uses only the supplied history and the actions selected by the model.
+
+\subsection{Main results}
+\begin{table}[t]
+\caption{Controller-free development outcomes. The first two rows use the same patients and action interface. Intervals describe paired changes in percentage points.}
+\label{tab:main}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Policy & Ordinary & Recovery\\
+\midrule
+SFT & 213/300 (71.0\%) & 0/900 (0.0\%)\\
+ViaMed & \textbf{292/300 (97.3\%)} & \textbf{245/900 (27.2\%)}\\
+\midrule
+Paired gain & $+26.33$ & $+27.22$\\
+95\% interval & [21.33, 31.67] & [25.11, 29.33]\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+ViaMed gained 81 ordinary completions and lost two relative to SFT (Table~\ref{tab:main}). Both policies completed 211 cases and both failed on six. Ordinary completion increased from 63 to 96 cases in emergency care, 76 to 98 in hospital care, and 74 to 98 in intensive care. Recovery reached 72, 85 and 88 of 300 interrupted episodes in these respective contexts.
+
+Most ordinary gains arose in a minority of patients. SFT recorded an excursion in 296 of 300 cases, although only 221 had one. Among the 79 patients with neither value outside its available bounds, ordinary completion rose from two to 73. These patients accounted for 71 of the 81 new successes. In the remaining 221 patients completion rose from 211 to 219. Thus a supervised policy completing more than seven in ten reviews had little ability to recognize one of the two laboratory categories.
+
+\begin{table}[t]
+\caption{What changed after training? Each ordinary column covers 300 episodes and each recovery column covers 900. Review status and judgment can overlap other rows.}
+\label{tab:process}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Ordinary}&\multicolumn{2}{c}{Recovery}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Measure & SFT & ViaMed & SFT & ViaMed\\
+\midrule
+Premature ending & 87 & 8 & 900 & 520\\
+Action limit reached & 0 & 0 & 0 & 135\\
+Evidence reviewed & 281 & 300 & 600 & 661\\
+Correct final judgment & 225 & 292 & 600 & 600\\
+Qualified completion & 213 & 292 & 0 & 245\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:process} separates premature endings from unfinished reviews. In ordinary episodes, the decline from 87 to eight premature endings exactly complements the increase in completion. In interrupted episodes, 380 fewer premature endings correspond to 245 additional completions and 135 truncations. Counting every avoided premature ending as a success would overstate the recovery gain by 135 episodes.
+
+\section{Analysis}
+\subsection{Does timing of the excursion matter?}
+We stratified the paired outcomes by which of the two measurements was outside an available reference bound (Table~\ref{tab:timing}). The two mixed patterns test whether the policy can retain an earlier excursion or respond to a new one. With an excursion only at the first observation, ViaMed completed all 74 ordinary reviews. When only the second observation showed an excursion, the ordinary count decreased from 60 to 59. The overall gain therefore includes a small decline in one temporal pattern.
+
+\begin{table}[t]
+\caption{Qualified completions by timing of a reference excursion. Each patient appears in one row. The last two columns use ViaMed with an interrupted history. Judgment repair was zero throughout.}
+\label{tab:timing}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Ordinary} & \multicolumn{2}{c}{Recovery}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Excursion & Patients & SFT & ViaMed & Plan & Omission\\
+\midrule
+Neither & 79 & 2 & 73 & 0 & 0\\
+First only & 74 & 68 & 74 & 74 & 6\\
+Second only & 61 & 60 & 59 & 61 & 6\\
+Both & 86 & 83 & 86 & 86 & 12\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The supervised policy ended with the correct judgment for all 221 patients with an excursion and just four of the 79 without one. ViaMed recorded the correct judgment for 219 and 73 patients, respectively. Averaging the two class-specific agreement rates with equal weight gives 52.5\% for SFT and 95.8\% for ViaMed. This measure asks only whether the final judgment is supported. A qualified ending additionally requires all the dependencies in (\ref{eq:ready}).
+
+\subsection{Which errors does the policy repair?}
+Table~\ref{tab:branch} breaks down the recovery result. ViaMed corrected 221 conflicting plans, supplied missing reviews and finished in 24 cases, and left every inherited wrong judgment uncorrected at termination. The successful repairs covered 221 distinct patients. Twenty-four patients recovered on two starts. None recovered on all three.
+
+\begin{table}[t]
+\caption{ViaMed outcomes by interruption, with 300 episodes per row. Each row partitions all episodes into three disjoint outcomes.}
+\label{tab:branch}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Interruption & Qualified & Premature & Limit\\
+\midrule
+Judgment & 0 (0.0\%) & 300 & 0\\
+Plan & 221 (73.7\%) & 79 & 0\\
+Omission & 24 (8.0\%) & 141 & 135\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Every successful plan correction had the same form. The policy entered a plan to review the excursion, then finished. These successes covered all 221 patients with an excursion. In the other 79 patients, the policy finished immediately 77 times and began with the excursion plan twice. SFT finished immediately on all 300 conflicting plans.
+
+This result admits a simple diagnostic. Because the supplied plan histories already contain the necessary reviews and a correct judgment, always writing the excursion plan and finishing would qualify on exactly those 221 cases. The aggregate plan score alone is therefore compatible with a fixed response. The result for the other 79 patients sharpens the distinction. The policy that completes 73 of their ordinary reviews fails to correct any of their plans.
+
+\subsection{Does the policy recognize eligibility?}
+In the omission condition, 158 of 300 trajectories reached a state satisfying every requirement in (\ref{eq:ready}). Only 24 of them finished successfully (Fig.~\ref{fig:eligibility}). Of the other 134, 105 ended prematurely and 29 reached the action limit. We observed at least one subsequent loss of eligibility in 125 trajectories. The mean fraction of actions making no progress was 66.0\% in this condition.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/eligibility.pdf}
+\caption{Outcomes after an omitted contextual review. Bar labels count episodes and widths give within-row proportions. The bottom line records the first choice after becoming eligible in the upper row.}
+\label{fig:eligibility}
+\end{figure}
+
+The next choice after first eligibility localizes the difficulty. ViaMed finished immediately in 292 of 292 eligible ordinary cases and 221 of 221 eligible plan repairs. In the omission condition it finished immediately in just one of 158. Another 84 repeated a vital review and 43 selected the unresolved vital category. A plan commonly precedes completion in an ordinary history, whereas a contextual review can be the last required action after an omission. This suggests a testable dependence on action order even when the same requirements are met.
+
+\subsection{Where can local comparisons contribute?}
+\begin{table}[t]
+\caption{Training coverage. Mixed groups contain at least one success and one failure. The last column reports successes among eight sampled trajectories per root over the course of training.}
+\label{tab:coverage}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Starting history & Roots & Mixed & Pairs & Successes\\
+\midrule
+Ordinary & 55 & 22 & 505 & 361/440\\
+No-excursion control & 12 & 5 & 130 & 37/96\\
+Judgment & 21 & 3 & 232 & 5/168\\
+Plan & 20 & 6 & 83 & 133/160\\
+Omission & 20 & 8 & 182 & 27/160\\
+\midrule
+Total & 128 & 44 & 1,132 & 563/1,024\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Among 1,024 sampled training trajectories, 563 succeeded. Forty-one groups failed on all eight attempts and 43 succeeded on all eight. Thus the terminal coefficients in (\ref{eq:out}) vanished in 84 of 128 updates. All 84 contained action pairs. Across the run, 437 histories supplied 1,132 pairs, including 126 direct contrasts between judgments. The additional signal reached histories in which success feedback could not distinguish the sampled paths.
+
+Table~\ref{tab:coverage} reveals a difference between opportunities to compare actions and opportunities to learn from successful paths. The judgment branch received 232 local comparisons, including 41 direct contrasts between judgments. Yet 18 of its 21 groups contained no successful trajectory. Only five of 168 sampled judgment repairs succeeded, compared with 133 of 160 plan repairs. Correcting the judgment also requires refreshing its dependent plan, so the preferred local action can occur without a successful continuation.
+
+All 61 interrupted training roots had an excursion. The 24 roots without one came exclusively from ordinary or category-control starts. At evaluation, all 245 successful repairs occurred in the excursion stratum. The training pool contains 251 cases without an excursion. Their absence specifically from recovery training suggests a coverage gap. A controlled reassignment of recovery roots at fixed budget would test whether this gap explains the observed asymmetry.
+
+\subsection{How do ordinary and interrupted decisions interact?}
+We linked all four trajectories for each patient. ViaMed completed the ordinary review and at least one interrupted review for 219 patients. For another 73 patients it completed only the ordinary review, for two only an interrupted review, and for six none. The 73 patients with only ordinary success are precisely those without an excursion whose ordinary reviews succeeded. Changing the starting history eliminated success across all three recovery conditions for each of them.
+
+An earlier ViaMed variant trained on the same roots used different choices of histories and competing actions. The current version explicitly covers the competing judgments, the subsequent plan, and the choice to finish at an eligible state. Compared with that variant, the present model gained 63 ordinary completions and lost two. In interrupted episodes it gained two and lost 212. The net decline of 210 comprises 62 fewer judgment repairs, 17 fewer plan repairs and 131 fewer omission repairs. Multiple choices changed together, so the difference cannot be attributed to one component.
+
+\subsection{Scope of the comparison}
+The previous variant completed 231 ordinary cases and 455 interrupted episodes. A pooled ranking would depend on the assumed frequency of interruptions. Let $w$ denote the probability of an interrupted start, split equally among the three families. The difference in completion probability between the current and earlier variants is
+\begin{equation}
+ \Delta(w)=(1-w)\frac{61}{300}-w\frac{210}{900}.
+\end{equation}
+Its sign changes at $w=61/131$. This sensitivity calculation explains why we separate the endpoints. The frequency of errors in a deployed workflow is unknown.
+
+A direct estimate of the added value of pairing requires identical root schedules, updates and reference terms with and without $\mathcal L_{\rm pair}$. Historical outcome-only and boundary runs used different budgets or schedules. They cannot isolate that term. Furthermore, scoring extra histories has a computational cost. The training ledger records 71,140 forward calls and 61.1 million input tokens for ViaMed. Equal numbers of sampled paths need not entail equal computation.
+
+The current comparison measures the full training procedure relative to SFT. Several features of the task bound its interpretation. A supplied conflicting plan may reveal the expected replacement. Free-text generation would admit decisions outside the catalog. Reference bounds describe the laboratory flag and leave disease-specific interpretation to a clinician. Finally, the review protocol fixes the available actions and when the episode ends. Whether a clinical team could intervene after such an ending lies outside the recorded trajectory. Our safety findings concern these observable decisions in the workflow.
+
+\section{Conclusion}
+ViaMed trains a medical language model to compare corrective actions with alternatives that leave work unresolved or close the review prematurely. Without a controller, the trained policy completed 79 more ordinary cases and 245 more interrupted episodes than its supervised starting point. The paired histories reveal where this gain stops. Replacing an inconsistent plan, revising a judgment and recognizing a valid ending after a missing review remain distinct capabilities. Evaluating them separately makes the safety implications of an improved completion rate more precise.

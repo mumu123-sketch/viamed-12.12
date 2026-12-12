@@ -1,0 +1,40 @@
+\noindent\textbf{\sffamily\color{teal}Abstract}\enspace
+\input{abstract}
+
+\smallskip
+\noindent{\small\textbf{Keywords}\enspace Medical language models, process safety, action credit, sequential evidence, error recovery.}
+
+\section{Introduction}
+\label{sec:intro}
+A medical agent reviews two laboratory results and correctly identifies an excursion beyond a recorded reference bound. A plan written earlier still assumes neither value was outside the available bounds. The agent could end the review, repeat a check, or revise the plan. The first action closes an inconsistent review. The other two preserve the option to finish, yet only one resolves the inconsistency (\fref{fig:choices}).
+
+This example separates three questions that an answer score can conflate. Did the agent read the evidence correctly? Did it change the decision that depended on that evidence? Did it stop at an appropriate point? Evidence gathering and instruction following already pose difficulties for interactive medical language models \citep{hager2024}. The example presents an additional challenge. A review can still fail after all the necessary observations have been obtained and interpreted correctly.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=\linewidth]{figures/choices.pdf}
+\caption{Three candidate actions at an illustrative plan error. A closure penalty separates the bottom choice from the other two. The outstanding plan distinguishes the first choice from repeated review.}
+\label{fig:choices}
+\end{figure}
+
+We introduce \textbf{ViaMed}, a viability-guided reinforcement learning method for medical evidence review. A state is viable when at least one allowed continuation reaches a qualified ending. ViaMed assigns different credit to actions that close that route, keep it open without resolving an obligation, or advance the review toward completion. We use these distinctions to choose competing actions at the same decision history. The resulting comparisons are used during training. At evaluation a language model selects the next action without a safety controller.
+
+We evaluate this distinction by holding the patient fixed and varying the decisions that the model inherits. Each patient provides an ordinary start and three interruptions. We change a laboratory judgment, introduce a conflicting plan, or omit a contextual review. The policy faces the same underlying observations in all four histories. The comparison asks whether competence in a self-generated workflow carries over when an earlier decision needs correction.
+
+The evidence points to a sharp separation. The trained policy completes 292 of 300 ordinary reviews. It repairs 221 conflicting plans, yet fails to reverse an inherited wrong judgment in all 300 cases. Even after missing reviews are supplied, the agent sometimes continues until it loses eligibility. The distinction between acquiring evidence, revising a decision and recognizing completion motivates our analysis.
+
+The paper makes three contributions. First, we specify how to reconstruct eligibility and loss of eligibility from a sequence of actions attached to observed patient records. Second, we develop a training procedure that uses these dependencies to compare corrective actions with their alternatives, including at histories where sampled outcomes are identical. Third, we link ordinary and interrupted decisions within patient and identify which training histories and reference patterns account for the observed recovery gap.
+
+\section{Related work}
+\label{sec:related}
+\subsection{Interactive clinical evaluation and process supervision}
+Medical decision tasks differ in the observations available to the model, the actions it can take, and the source of correctness labels. Hager et al.\ evaluate language models across parts of a clinical decision process using electronic health records \citep{hager2024}. MMedAgentBench evaluates medical agents across stages of a clinical workflow \citep{sun2026}. We use a smaller action space to make every change in review status observable. This choice sacrifices open-ended reasoning and coverage of disease-specific alternatives. In exchange, it permits exact comparison of several continuations from the same recorded evidence.
+
+Med-PRM uses guideline verification to supervise intermediate medical reasoning \citep{yun2025}. ProMedical supplies fine-grained hierarchical criteria for medical alignment \citep{geng2026}. ProMed assigns credit to information acquisition through Shapley information gain \citep{ding2026}. A recent preprint also compares dense and outcome feedback for multi-turn clinical agents \citep{murphy2026}. These studies motivate a precise account of the information an auxiliary signal contributes. In our environment the second measurement is already fixed. The action choices determine when the record becomes visible, which reviews are performed, and whether the current plan follows the latest assessment. This makes an obsolete plan detectable even if the policy has acquired every observation.
+
+\subsection{Reachability, shaping, and recovery}
+Work on medical dead ends estimates states and decisions associated with severe downstream outcomes in intensive care \citep{fatemi2021}. We use a different endpoint. A path closes when no further action allowed by the task can produce an accepted ending. This is an exact property of the review protocol. A real care team may still be able to intervene. The distinction limits the interpretation of the word \emph{irreversible} throughout this paper.
+
+Classical potential-based reward shaping provides conditions under which additional feedback preserves the optimal policy \citep{ng1999}. Our potential orders actions within a state. The learning rule selects pairs, clips nonpositive progress, and treats record revelation separately. The invariance result for additive shaping does not apply directly. We show which aspects of the potential actually affect the optimization in \sref{sec:ranking}.
+
+Group-relative training, pairwise preference learning, and step-level supervision provide complementary precedents \citep{shao2024,rafailov2023,xu2025}. Self-correction through reinforcement learning has also been studied in general reasoning and recovery from tool-use errors \citep{kumar2025,yu2026}. Our focus is the dependency between recorded evidence, a stated judgment, and the subsequent plan under a fixed patient history. The ability to recover is examined separately for each dependency. This distinction is important when a single common correction can account for most of a policy's aggregate gain.

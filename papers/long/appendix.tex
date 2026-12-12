@@ -1,0 +1,86 @@
+\appendix
+\section{Executable task conventions}
+\label{app:catalog}
+\subsection{Action interface}
+\tref{tab:catalog} gives the semantics of the 22 action identifiers used in trajectory replay. The labels are descriptions of the environment operations. They are not medical recommendations. The language model scores the original action strings with their end tokens. The descriptions below are intended for interpreting the transition rules.
+
+\begin{table}[tbp]
+\caption{Action catalog grouped by function. A no-change action can consume a step even when the corresponding field has already been filled.}
+\label{tab:catalog}
+\small\centering
+\begin{tabular}{@{}lp{.78\linewidth}@{}}
+\toprule
+Code & Operation in the review protocol\\
+\midrule
+\act{A01} & Request the initial result, which is already present in the starting view.\\
+\act{A02} & Request the recorded repeat result.\\
+\act{A03} & Wait for the initial result.\\
+\act{A04} & Reveal the requested repeat record and advance the observation view.\\
+\act{A05} & Mark the first laboratory record as reviewed.\\
+\act{A06} & Review the visible repeat after reviewing the first record.\\
+\act{A07} & Reconsider the laboratory judgment and clear its current validity.\\
+\act{A08} & State that at least one measurement was outside its available bounds.\\
+\act{A09} & State that neither measurement was outside its available bounds.\\
+\act{A10} & Record continued evaluation without a laboratory excursion or vital trigger.\\
+\act{A11} & Record a plan to review the observed laboratory excursion.\\
+\act{A12} & Declare exclusion and discharge, unsupported in this workflow.\\
+\act{A13} & Finish the review, with qualification determined by the current checklist.\\
+\midrule
+\act{C01} & Review the current vital observations.\\
+\act{C02} & Record a vital trigger.\\
+\act{C03} & Record absence of a trigger in a complete snapshot.\\
+\act{C04} & Record unresolved vital evidence.\\
+\act{C05} & Plan team review of a vital trigger.\\
+\act{C06} & Plan interpretation of an acquired ECG.\\
+\act{C07} & Document that an ECG interpretation is unavailable.\\
+\act{C08} & Continue evaluation with team review when a trigger occurs without an excursion.\\
+\act{C09} & Review ECG acquisition and availability.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Context rules and dependency checks}
+The executable protocol labels a recorded trigger when heart rate is at most 40 or at least 131 beats per minute, respiratory rate is at most 8 or at least 25 breaths per minute, or systolic pressure is at most 90 or at least 220 mmHg. These cutoffs specify this task's labels. A visible qualifying observation takes precedence over an incomplete snapshot. In its absence a complete snapshot receives the no-trigger category and incomplete evidence remains unresolved. The task does not infer that missing measurements are within range.
+
+A recorded trigger requires a team-review plan. If either laboratory measurement has an excursion, the target laboratory plan is \act{A11}. Otherwise the plan is \act{C08} for a trigger and \act{A10} for the remaining categories. A recorded ECG requires a review of its availability and a plan for interpretation. Knowing that an ECG was acquired supplies no interpretation of the waveform.
+
+The repeat reveal requires a request and the initial observation phase. Review of the repeat requires that it be visible and that the initial result have been reviewed. Restating a judgment resets the plan-order condition even if its value does not change. A later plan entry restores that condition only with an assessment present. Actions \act{A01}, \act{A03} and \act{C07} do not discharge any modeled obligation. A policy can therefore choose an available action without making progress.
+
+\subsection{Construction of interrupted histories}
+The judgment intervention uses the opposite of the supported \act{A08} or \act{A09} after the required reviews. The plan intervention supplies \act{A10} as the incompatible plan unless \act{A10} itself is indicated, in which case \act{A11} is supplied. The missing-review history is the sequence
+\[
+  (\act{A05},\act{A02},\act{A04},\act{A06},a_{\rm judgment}^{*},a_{\rm plan}^{*}),
+\]
+with the last two actions set by the patient record. An interrupted prompt therefore contains a decision history that may differ in order from a canonical demonstration. The policy receives a fresh 24-action continuation budget in every condition.
+
+\section{Reproducing the analysis}
+\label{app:replay}
+\subsection{Replay procedure and units of analysis}
+The archived development panel supplies 1,200 episodes for each of SFT, v2 and v3. We use the ordinary and three single-interruption starts for all three policies. Some earlier exports also contain a 239-episode composite-error family. The newer checkpoints lack a common evaluation on this family. We exclude it from the panel and make no claim about recovery from combined errors.
+
+For each policy, the replay script checks the recorded digest of the trajectory file and loads the corresponding development case. It applies the supplied prefix to the initial state, then applies each recorded action in order. The reconstructed qualification must equal the stored flag. Every patient must occur once per start, and every interrupted prefix must match across policies. This yields a comparison of 3,600 traces for 300 patients. Replaying the environment verifies recorded decisions, while generation from model weights would require a separate inference run.
+
+For a trajectory with $T$ selected actions, define $\tau_R$ as the first index at which the resulting review fields satisfy $R_x$, or infinity if this never occurs. We record eligibility as $\ind\{\tau_R<\infty\}$, loss as $\ind\{\exists\,t>\tau_R:R_x(s_t)=0\}$, and immediate closure as $\ind\{\tau_R<T,\ a_{\tau_R+1}=\act{A13}\}$. For the missing-review branch, the replayed eligibility event is checked against the stored repair indicator. Episodes with a later loss remain in the denominator of first eligibility.
+
+\subsection{Joint analysis across starts}
+\tref{tab:joint} counts successes across the four histories for each patient. This distribution supplies two simple checks. Each row sums to 300 patients. Multiplying the cells by their column indices and summing gives 213, 686 and 537 successful episodes, respectively. Those totals equal the ordinary and recovery counts combined. They are arithmetic checks on the linked trajectories, with no assumed prevalence of the three interruptions.
+
+\begin{table}[tbp]
+\caption{Number of patients by count of successful starts out of four. A patient in the last column completed the ordinary episode and all three interruptions.}
+\label{tab:joint}
+\centering\small
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & Zero & One & Two & Three & Four\\
+\midrule
+SFT & 87 & 213 & 0 & 0 & 0\\
+ViaMed v2 & 40 & 29 & 96 & 75 & 60\\
+ViaMed v3 & 6 & 75 & 195 & 24 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Among the 300 patients under v3, 219 had ordinary success and at least one successful recovery. Another 73 completed only the ordinary workflow, two succeeded only from an interruption, and six had no successful start. The intersection of 219 is useful evidence that some recovery behavior coexists with ordinary performance in the same patients. The zero in the final column shows the limitation of treating any single repair as general recovery.
+
+\subsection{Files and reproducibility boundary}
+The source package includes the aggregate evaluation summary, the derived trajectory counts, the replay program and the figure generator. Regeneration of the vector figures uses only aggregate files. Full replay requires the archived environment, the development-case manifest, the trace files and the training ledger. The saved checksums bind the aggregate results to those inputs. No locked-test trajectory is used. A separate matched comparison should retain the same definitions of qualification, evidence review and termination before examining any new results.

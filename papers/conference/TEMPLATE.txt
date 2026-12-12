@@ -1,0 +1,8 @@
+IEEE Signal Processing Society Conference and Workshop Template
+ieeeconf.cls, version 1.1, 2026-11-02. Supplied unchanged.
+Official template and LaTeX Project Public License 1.3c notice
+https://www.overleaf.com/latex/templates/ieee-signal-processing-society-conference-and-workshop-template/xdqvgfmfghwj
+Public mirror of the class file
+https://raw.githubusercontent.com/KiritoFD/WEAVE/main/icme2027/template/ieeeconf.cls
+SHA-256 77950d4bb10945d218da497a94db5c880545ee5f0d9358f1cf0fbeac2d74ddc8
+Compile main.tex with Tectonic or latexmk -pdf using a full TeX Live installation.

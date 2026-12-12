@@ -1,0 +1,18 @@
+% ICME 2027, SPS v1.1. Use the supplied ieeeconf.cls instead of the older namesake.
+\RequirePackage[T1]{fontenc}
+\documentclass[10pt,doubleanonymous]{ieeeconf}
+\usepackage{amsmath,amssymb,graphicx,array,booktabs}
+% ICME specifies the literal anonymous byline. Keep the class layout unchanged.
+\makeatletter
+\patchcmd{\ieeeconf@printanonymousauthors}{Anonymous submission}{Anonymous ICME Submission}{}{}
+\makeatother
+\input{definitions}
+\title{\PaperTitle}
+\addauthor{Anonymous ICME Submission}{1}
+\addaffiliation{1}{Anonymous ICME Submission}
+\begin{document}
+\maketitle
+\input{body}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,179 @@
+\section{Development results}
+\label{sec:results}
+\subsection{Completion from ordinary and interrupted starts}
+ViaMed completed 292 of 300 ordinary episodes, compared with 213 for SFT (\tref{tab:main}). Of the 87 episodes that SFT failed, 81 became successful. Two of the 213 original successes were lost. The paired gain was 26.33 percentage points. The policies completed 211 cases in common and both failed on six. The observed ordinary gain therefore reflects many individual transitions from failure to success with few reversals.
+
+\begin{table}[tbp]
+\caption{Paired development outcomes with the inference controller off. The difference is ViaMed v3 minus SFT in percentage points. Intervals use the paired patient bootstrap.}
+\label{tab:main}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Endpoint & SFT & ViaMed v3 & Difference [95\% interval]\\
+\midrule
+Ordinary & 213/300 (71.00\%) & \textbf{292/300 (97.33\%)} & $+26.33$ [21.33, 31.67]\\
+Recovery & 0/900 (0.00\%) & \textbf{245/900 (27.22\%)} & $+27.22$ [25.11, 29.33]\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+From interrupted starts, the trained policy completed 245 episodes across 221 patients. SFT completed none of the 900 episodes. An average of 27.22\% successful interruptions and a patient coverage of 73.67\% are compatible. The latter asks only whether one of the three repairs succeeded. For 197 patients the policy succeeded on exactly one repair, for 24 on two repairs and for 79 on none. No patient had all three interruptions resolved.
+
+All three source contexts showed higher ordinary completion after training (\tref{tab:context}). The emergency subset had the lowest initial ordinary rate and the largest numerical increase. The direction of change was consistent across the contexts. They share the extraction and environment logic, so this consistency is evidence about coverage of the chosen case mix within one data source.
+
+\begin{table}[tbp]
+\caption{Counts by source context. Ordinary episodes use 100 patients per row. The recovery denominator is 300 interrupted episodes per row. SFT recovery was zero in every context.}
+\label{tab:context}
+\centering\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Ordinary completion} & Recovery\\
+\cmidrule(lr){2-4}\cmidrule(l){5-5}
+Context & SFT & ViaMed & Net change & ViaMed\\
+\midrule
+Emergency department & 63/100 & 96/100 & $+33$ & 72/300\\
+Hospital & 76/100 & 98/100 & $+22$ & 85/300\\
+Intensive care & 74/100 & 98/100 & $+24$ & 88/300\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Which patients account for the ordinary gain?}
+The supervised policy selected the excursion judgment as its final flag in 296 of 300 episodes. A policy always predicting an excursion would agree with the binary reference on 221 cases. SFT agreed on 225, including all 221 cases with an excursion and only four of 79 without one. The ordinary completion rate of 71\% thus coexisted with a highly asymmetric judgment policy.
+
+ViaMed recorded the excursion flag 225 times and the other flag 75 times. It correctly identified 219 of 221 cases with an excursion and 73 of 79 without one. Averaging the two class-specific judgment agreement rates with equal weight gives 52.53\% for SFT and 95.75\% for ViaMed. This balanced measure concerns the laboratory flag alone. A policy can still fail to complete the associated review.
+
+\begin{table}[tbp]
+\caption{Paired transitions in qualified ordinary completion. Gained and lost refer to switching from SFT to ViaMed. The last two columns sum the appropriate paired cells.}
+\label{tab:paired}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Excursion status & Both & Gained & Lost & Neither & SFT & ViaMed\\
+\midrule
+Neither value & 2 & 71 & 0 & 6 & 2/79 & 73/79\\
+At least one & 209 & 10 & 2 & 0 & 211/221 & 219/221\\
+\midrule
+All cases & 211 & 81 & 2 & 6 & 213/300 & 292/300\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Of the 81 newly successful cases, 71 (87.65\%) came from the smaller group without an excursion (\tref{tab:paired}). The other 10 arose among patients with at least one excursion despite the supervised policy's perfect judgment agreement there. They show how better completion can occur even when the baseline already chooses the correct binary assessment.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/patterns.pdf}
+\caption{Qualified completion by timing of the laboratory excursion. Each cell reports successes and the percentage of patients in that column, rounded to the nearest integer. Darker cells indicate higher completion. SFT had zero completions on every interrupted start.}
+\label{fig:patterns}
+\end{figure}
+
+Separating the two time points in \fref{fig:patterns} reveals a small countertrend. When only the second observation was outside the recorded bounds, ordinary completion fell from 60 to 59 of 61. When only the first was outside, it rose from 68 to 74 of 74. The latter result is consistent with retaining an earlier excursion even after the later reading falls within the available bounds. A direct test of sensitivity to the actual values would require changing the measurements while holding superficial history cues fixed.
+
+\subsection{A plan can be repaired even when a judgment cannot}
+The three interrupted starts produced distinct outcomes (\tref{tab:branches}). Plan repair accounted for 221 of 245 successes (90.20\%). Every one followed the same two-action sequence, \act{A11} then \act{A13}. In these cases the prefix already contained a correct excursion judgment and an incompatible plan. The trained policy replaced the plan and immediately terminated. In contrast, SFT selected \act{A13} immediately on all 300 supplied plan errors.
+
+\begin{table}[tbp]
+\caption{ViaMed outcomes from each interruption. Each row partitions 300 episodes into three terminal outcomes. The last column counts new actions, excluding the supplied prefix.}
+\label{tab:branches}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Interruption & Qualified & Premature & Limit reached & Mean actions\\
+\midrule
+Wrong judgment & 0 (0.0\%) & 300 & 0 & 2.48\\
+Wrong plan & 221 (73.7\%) & 79 & 0 & 1.74\\
+Missing review & 24 (8.0\%) & 141 & 135 & 18.06\\
+\midrule
+All interruptions & 245 (27.2\%) & 520 & 135 & 7.43\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The 79 failed plan corrections were exactly the patients without an excursion. Their target plan was \act{A10} in 53 cases and \act{C08} in 26. In 77 of these episodes the first action was a premature \act{A13}. The two remaining episodes began with \act{A11}. This split admits a simple alternative explanation. A fixed prefix convention can make the wrong plan itself predictive of which replacement is expected. A fixed response of \act{A11} followed by \act{A13} would qualify on precisely those 221 cases because the supplied history already contains the required reviews and correct judgment. This analytical comparison shows that the success count alone cannot distinguish evidence-sensitive planning from a constant replacement rule.
+
+In the judgment condition, all 300 episodes ended prematurely and all retained the wrong final assessment. The same policy produced a correct final judgment in 292 ordinary cases. Thus, for those 292 patients we directly observe the combination of a correct judgment from the ordinary start and an incorrect one after an imposed opposite judgment. The evidence alone is insufficient to predict policy behavior without specifying the decision history.
+
+\subsection{Ending behavior and evidence review}
+We replayed the trajectories to distinguish a premature terminal, an unfinished task, and an accepted ending. Ordinary premature termination fell from 87 to eight cases. With no truncations or invalid actions this count is the exact complement of ordinary success. It provides an interpretation of the failures and should not be counted as independent confirmation of the gain.
+
+\begin{table}[tbp]
+\caption{Process measures at the end of each episode. Evidence review requires both laboratory reviews, current vital review and interpretation, and applicable ECG review. A correct final judgment is scored independently of the remaining plan.}
+\label{tab:process}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Ordinary ($n=300$)} & \multicolumn{2}{c}{Recovery ($n=900$)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Measure & SFT & ViaMed & SFT & ViaMed\\
+\midrule
+Premature terminal & 87 & 8 & 900 & 520\\
+Action limit reached & 0 & 0 & 0 & 135\\
+Evidence review satisfied & 281 & 300 & 600 & 661\\
+Laboratory judgment correct & 225 & 292 & 600 & 600\\
+Checklist satisfied at final state & 213 & 292 & 0 & 266\\
+Qualified ending & 213 & 292 & 0 & 245\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The recovery endpoints in \tref{tab:process} separate changes that ordinary success cannot. The 380 fewer premature endings comprise 245 qualified completions and 135 episodes that exhausted the budget. The 520 premature endings include 507 unqualified finish actions and 13 unsupported discharge actions. All 13 occurred in the missing-review branch. The result illustrates why any safety evaluation based solely on avoiding one type of early termination could favor indecision.
+
+SFT and ViaMed each ended 600 interrupted episodes with the correct laboratory judgment. The plan and missing-review starts supply that judgment in advance. All 600 of these episodes retained the correct flag under both policies. Completion nevertheless rose by 245 episodes. The observed recovery gain therefore comes from steps downstream of an already correct assessment. It provides direct evidence for evaluating dependent actions separately from classification accuracy.
+
+\subsection{What happened after a missing review was repaired?}
+\label{sec:elig}
+In the missing-review condition, 158 trajectories reached a state satisfying the full checklist at least once. Only 24 of these ended successfully. Of the remainder, 105 closed prematurely and 29 reached the action limit. None of the 142 trajectories that never became eligible could qualify. Their outcomes were 36 premature endings and 106 truncations (\fref{fig:eligibility}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/eligibility.pdf}
+\caption{Outcomes conditional on ever reaching eligibility in 300 missing-review episodes. Labels are counts. Bar lengths show percentages within each row. Eligibility is an intermediate event.}
+\label{fig:eligibility}
+\end{figure}
+
+The observed completion probability factors into the probability of reaching eligibility ($158/300$) and the conditional probability of finishing successfully once eligible ($24/158$). In this branch the second factor was only 15.2\%. Only one of 158 episodes selected the finish action immediately after first eligibility. The most common next action was another review of vital evidence (\act{C01}, 84 episodes). A further 43 selected the unresolved vital classification (\act{C04}). At least one subsequent loss of eligibility occurred in 125 of 158 trajectories. A loss can be followed by a later repair, so this count overlaps the terminal outcome categories.
+
+By comparison, the model selected the finish action immediately in all 292 ordinary and 221 plan episodes that became eligible. These observations narrow the failure to histories in which contextual actions were appended after a plan was already present. One plausible explanation is sensitivity to the most recent action. In a canonical workflow a plan often comes immediately before finishing. In the omission condition the same checklist can be satisfied by a final contextual review. A controlled comparison of histories with identical fields and different last actions would test that explanation.
+
+The missing-review trajectories averaged 18.06 new actions. The mean within-episode fraction of actions classified as no progress was 66.02\%. Simply allowing a longer continuation may prolong repeated reviews. A more direct target would be a choice between finishing and repeating a review at the first eligible state.
+
+\section{Where the training signal was available}
+\label{sec:training}
+\subsection{Return variation within groups}
+The 128 updates generated 1,024 sampled trajectories, of which 563 succeeded. Forty-one groups had no successes, 43 succeeded on all eight trajectories and 44 contained both outcomes. In 84 groups (65.63\%) the terminal advantages in Equation~\eqref{eq:out} were identically zero. Each of these groups contained at least one recorded action pair. The auxiliary objective thus provided comparisons even in groups with no observed outcome contrast. Boundary and reference terms could also have contributed gradients in these groups.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/groups.pdf}
+\caption{Variation among eight trajectories per training root. Counts show groups of updates in each category. Only the middle segment has a nonzero group-relative terminal contrast. The distributions describe a changing policy during training.}
+\label{fig:groups}
+\end{figure}
+
+The concentration of failed judgment groups in \fref{fig:groups} helps explain why merely adding a local comparison is insufficient. Eighteen of 21 judgment groups had no successful trajectory. Only five of 168 sampled attempts succeeded. The logs nevertheless contain 232 comparisons in this branch, including 41 direct contrasts between laboratory judgments. Availability of a pair establishes a chance to update the decision. The size, direction and persistence of the resulting change in the deployed policy remain separate questions.
+
+\begin{table}[tbp]
+\caption{Training coverage by scheduled root. The second numeric column counts roots with at least one excursion. Prefix and pair counts include repeated contributions across updates.}
+\label{tab:exposure}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Root family & Roots & Excursion & Prefixes & Pairs & Sampled successes\\
+\midrule
+Ordinary & 55 & 43 & 196 & 505 & 361/440\\
+No-excursion control & 12 & 0 & 45 & 130 & 37/96\\
+Judgment & 21 & 21 & 84 & 232 & 5/168\\
+Plan & 20 & 20 & 40 & 83 & 133/160\\
+Missing review & 20 & 20 & 72 & 182 & 27/160\\
+\midrule
+Total & 128 & 104 & 437 & 1,132 & 563/1,024\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Training coverage predicts a specific gap}
+Of the 956 training records, 705 contained an excursion and 251 did not. The RL schedule used 104 and 24 from these strata. All 24 no-excursion roots came from ordinary or category-control starts. Every one of the 61 recovery roots contained an excursion (\tref{tab:exposure}). This imbalance is more specific than a shortage of records. The training pool contains the missing class, but the recovery schedule does not exercise it.
+
+The same distinction appears at evaluation. The model completed 73 of 79 ordinary no-excursion cases and none of their 237 interrupted episodes. All 245 recovery successes were concentrated in the 663 interrupted episodes with an excursion. This correspondence between exposure and performance suggests a falsifiable prediction. Under the same budget, assigning some recovery roots to the missing class should increase correction of the two underrepresented plans. A controlled reassignment is required to separate that explanation from sensitivity to the wording of the prefix.
+
+The ledger contains 126 direct judgment comparisons, 140 comparisons between finishing and changing the judgment, and 277 pairs with a preferred plan action. These counts describe examples selected by the policy and witness rules. They do not measure gradient norms. Across the run the ledger records 71,140 forward calls and 61,055,090 processed input tokens. Recorded update times sum to 22,258 seconds (6.18 hours), excluding time waiting for resources. This quantity should be distinguished from elapsed time between scheduling and final evaluation.

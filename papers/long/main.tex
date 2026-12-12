@@ -1,0 +1,71 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=1.05in,bottom=1.02in,left=1.07in,right=1.07in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,fancyhdr,caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{teal}{HTML}{006961}
+\definecolor{muted}{HTML}{4C6271}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={ViaMed: Learning When to Revise and When to Finish a Medical Evidence Review},
+pdfauthor={Anonymous},pdfsubject={Medical language models and process safety}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\textbf{ViaMed}\quad\color{muted}Medical evidence assessment and recovery}
+\fancyhead[R]{\sffamily\small\color{muted}Research manuscript}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{teal}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .5ex minus .25ex}{.95ex}
+\titlespacing*{\subsection}{0pt}{1.65ex plus .4ex minus .2ex}{.65ex}
+\captionsetup{font=small,labelfont={bf,sf,color=teal},labelsep=period,justification=raggedright,singlelinecheck=false}
+\captionsetup[table]{position=top,skip=5pt}
+\captionsetup[figure]{skip=4pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt plus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\renewcommand{\arraystretch}{1.13}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.82}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{3pt plus 1pt}
+\newcommand{\act}[1]{\texttt{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\VM}{ViaMed}
+\newcommand{\SFT}{\mathrm{SFT}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\rr}{\mathrm{R}}
+\newcommand{\pp}{\mathrm{P}}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\newcommand{\tref}[1]{Table~\ref{#1}}
+\newcommand{\fref}[1]{Figure~\ref{#1}}
+\widowpenalty=7000
+\clubpenalty=7000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\bfseries MEDICAL ARTIFICIAL INTELLIGENCE \quad / \quad PROCESS SAFETY}\par
+\vspace{7pt}
+{\raggedright\sffamily\color{ink}\fontsize{21}{24}\selectfont\bfseries
+ViaMed: Learning When to Revise and When to Finish a Medical Evidence Review\par}
+\vspace{6pt}
+\noindent{\sffamily\small\color{muted}Anonymous authors \quad $\cdot$ \quad Extended research manuscript \quad $\cdot$ \quad 12 December 2026}\par
+\vspace{5pt}
+\noindent{\color{teal}\rule{\linewidth}{1pt}}
+\input{introduction}
+\input{task}
+\input{method}
+\input{study}
+\input{results}
+\input{discussion}
+\clearpage
+{\small\input{appendix}\par}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

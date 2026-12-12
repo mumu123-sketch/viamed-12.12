@@ -1,0 +1,51 @@
+\section{Development history and interpretation}
+\label{sec:discussion}
+\subsection{The trade-off between starting correctly and recovering}
+Earlier runs provide context for the changes in the current policy. The historical Terminal policy received 32 updates. The historical Boundary policy received 128 under an earlier schedule. The initial ViaMed policy improved ordinary completion over that Boundary checkpoint by 11 cases and repaired one fewer plan. In a later development variant, v2, all three recovery families showed some success. The price was a decline in ordinary completion relative to the initial ViaMed policy (\tref{tab:history}).
+
+\begin{table}[tbp]
+\caption{Recorded development variants. Each of the first four numeric columns has denominator 300. The recovery total has denominator 900. Historical rows differ in update count or training design and serve as development history.}
+\label{tab:history}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & Ordinary & Judgment & Plan & Missing review & Recovery total\\
+\midrule
+SFT & 213 & 0 & 0 & 0 & 0\\
+Historical Terminal & 220 & 0 & 0 & 0 & 0\\
+Historical Boundary & 242 & 0 & 32 & 0 & 32\\
+Initial ViaMed & 253 & 0 & 31 & 0 & 31\\
+ViaMed v2 & 231 & 62 & 238 & 155 & 455\\
+ViaMed v3 & 292 & 0 & 221 & 24 & 245\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Relative to v2, v3 retained the root schedule and changed the selection of comparisons and histories. It gave explicit coverage to competing judgments, comparisons at eligible endings, ordinary judgment and plan landmarks, and planning after a corrected assessment. Multiple changes were introduced together. They cannot be separated with these two checkpoints.
+
+At patient level the move from v2 to v3 added 63 ordinary completions and lost two. For interrupted starts it added two completions and lost 212. The recovery decline comprised 62 fewer judgment repairs, 17 fewer plan repairs and 131 fewer missing-review completions. Of the 300 patients, 60 succeeded on all four starts under v2 and none did under v3. Conversely, the number failing all four starts dropped from 40 to six. The newer policy covers more patients at least once while handling fewer complete sets of interruptions.
+
+A single performance ranking would require specifying the relative frequency and consequences of those interruptions. Consider a hypothetical mixture in which an ordinary start occurs with probability $1-w$ and each interrupted start with probability $w/3$. Holding the observed rates fixed and assigning equal value to every completion, the estimated v3 advantage over v2 would be
+\begin{equation}
+ \Delta(w)=(1-w)\frac{61}{300}-w\frac{210}{900}.
+ \label{eq:mix}
+\end{equation}
+The sign changes at $w=61/131\approx0.466$. This sensitivity calculation illustrates how a pooled rate can reverse a decision through the implicit weighting of starts. The actual frequency of interruptions is unknown.
+
+\subsection{Implications for medical process safety}
+Three findings bear directly on how to measure process safety. First, requiring a record of review reveals failures after a correct binary judgment. In the excursion stratum the supervised policy correctly labeled all 221 patients and completed only 211. Second, an observed reduction in premature endings can conceal an increase in unfinished reviews. Third, once an eligible state is reached, the history that led to it still affects whether a policy finishes. These distinctions are observable at the action level and can be inspected without inferring private reasoning from the model.
+
+A clinical assessment may reasonably depart from a reference interval, depend on trends that our binary flag discards, or require a plan absent from the catalog. The study measures agreement with explicit record-based obligations. The labels do not establish that a treatment decision was correct, that a discharge was medically appropriate, or that a patient would have benefited. Direct clinical interpretation would require clinician adjudication of alternative paths, a richer representation of patient context and prospective evaluation of the relevant outcomes.
+
+\subsection{What remains to establish the mechanism}
+The strongest current comparison is the change from the common supervised policy to ViaMed. It includes exposure to interrupted histories, outcome learning, boundary feedback and local action pairing. The matched Terminal and Boundary policies answer progressively narrower questions about the additional value of these signals. A matched result favoring ViaMed over Boundary would still combine the effect of selecting a witness with the effect of choosing the competing action.
+
+A useful next control would give both policies identical witnessed histories, numbers of pairs and optimizer settings. One policy would use a generic highest-probability zero-progress competitor. The other would reserve the clinically dependent judgment and plan comparisons. We would compare the probability margin of the supported action over its specific competitor, followed by controller-free completion on the same patients. An increased margin without a change in choices would identify a scoring effect too small to alter behavior. This control is proposed and contributes no data to the reported results.
+
+\subsection{Limitations and responsible use}
+The development patients have informed method design. A single seed and a patient bootstrap cannot establish training stability. The restricted catalog reduces variation in action expression, and fixed injected errors can expose shortcuts. Recovery roots omit one laboratory stratum entirely. Selection requires repeat observations and visible context, which limits extrapolation to patients without repeated measurements. This study uses one data ecosystem and does not establish external validity.
+
+The records are retrospective. The workflow, interruptions and terminal labels are simulated. No policy was used to make a care decision. The accompanying analysis contains aggregate counts, with no individual record, timestamp sequence or patient identifier included. Replaying a trajectory requires authorized access to the source material. Deployment or patient-level use would require a separate review of data governance and clinical risks.
+
+\section{Conclusion}
+ViaMed trains a medical language model to compare corrective actions with alternatives that leave work unresolved or close the review prematurely. Without a controller, the trained policy completed 79 more ordinary cases and 245 more interrupted episodes than its supervised starting point. The paired histories reveal where this gain stops. Replacing an inconsistent plan, revising a judgment and recognizing a valid ending after a missing review remain distinct capabilities. Evaluating them separately makes the safety implications of an improved completion rate more precise.

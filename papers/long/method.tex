@@ -1,0 +1,113 @@
+\section{ViaMed training}
+\label{sec:method}
+Figure~\ref{fig:pipeline} separates information available to the optimizer from information available to the trained policy. A witness allows the optimizer to locate a decision that could complete or repair the review. The policy must recognize that decision from the observed history at evaluation.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/training.pdf}
+\caption{ViaMed training and evaluation. All loss terms act on one policy. The training-only comparisons require the transition rules. The evaluated model chooses from all 22 actions before the environment scores the choice.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Action probabilities and terminal feedback}
+The model assigns a score to every complete action string in the fixed catalog $\mathcal A$. For the rendered context $h$ and the tokens $w_1,\ldots,w_m$ of action $a$, including its end token, let
+\begin{equation}
+ \ell_\theta(a\mid h)=\sum_{j=1}^{m}
+     \log p_\theta(w_j\mid h,w_{<j}),\qquad
+ p_a=\exp\{\ell_\theta(a\mid h)\}.
+ \label{eq:score}
+\end{equation}
+The score uses the full sequence without length normalization. During sampling a residual category accounts for mass outside the catalog. A draw outside the interface ends the attempt unsuccessfully. Evaluation uses the highest-scoring catalog action. Training can therefore encounter failures outside the set of evaluation choices. The same evaluation interface is used for all policies.
+
+At a scheduled root we draw $G=8$ trajectories from the current policy. Each can take up to $H=24$ new actions. A trajectory receives $r_i=1$ for a qualified ending and zero otherwise. The terminal term uses a leave-one-out advantage
+\begin{equation}
+ A_i=r_i-\frac{1}{G-1}\sum_{j\ne i}r_j,\qquad
+ \mathcal L_{\rm out}=-\frac{1}{G}\sum_i A_i
+       \sum_{t}\log \pi_\theta(a_{it}\mid h_{it}).
+ \label{eq:out}
+\end{equation}
+The sampled advantages are fixed during differentiation. We take one update per group. Equation~\eqref{eq:out} is a group-relative policy gradient surrogate. The implementation does not reuse the trajectories for multiple clipped policy epochs.
+
+A useful property follows immediately. For $k$ successful trajectories, a successful member receives $(G-k)/(G-1)$ and an unsuccessful member receives $-k/(G-1)$. All outcome coefficients vanish when $k=0$ or $k=G$. Moreover, since $\sum_i A_i=0$, an action shared at an identical prefix across every trajectory receives zero net outcome coefficient at that prefix. Diverging later decisions can still receive different coefficients. This makes the variation in outcomes within a group an informative quantity to measure.
+
+\subsection{Penalizing premature closure}
+Let $\mathcal B_x(s)$ contain the actions classified as destructive by the workflow at an active state, and $b_\theta(s)=\sum_{a\in\mathcal B_x(s)}p_a$. At a ready state the intended finish is excluded from this destructive set. The boundary term penalizes excess probability mass on decisions that close the route to a qualified ending. With $M$ pre-action positions across the group, the implementation samples one position $j$ uniformly and uses
+\begin{equation}
+ \widehat{\mathcal L}_{\rm bnd}
+   =\frac{M}{G}\,[b_\theta(s_j)-0.025]_+^2,\qquad [z]_+=\max(0,z).
+ \label{eq:boundary}
+\end{equation}
+Conditional on the sampled trajectories, the expectation over $j$ is the sum of these penalties divided by $G$. The factor $M/G$ preserves the contribution of longer trajectories in that target. The threshold is a training hyperparameter. It is unrelated to any clinical threshold in the task.
+
+Reducing the probability of premature termination may redistribute mass among several alternatives. At a state with a wrong plan, repeating a contextual review and writing the correct plan may both preserve the option to finish later. The boundary term alone supplies no direct preference between these two preserving actions. We use an additional state-local comparison to target that decision.
+
+\subsection{Outstanding obligations and action credit}
+\label{sec:debt}
+We count outstanding tasks with an integer $D_x(s)$. Before the repeat is visible, the count is $10+\ind\{\text{repeat unrequested}\}+\ind\{\text{first unreviewed}\}$. This offset represents the unrevealed phase. It avoids conditioning early actions on the content of the future observation. Once the repeat becomes visible, we compute
+\begin{align}
+ D_x(s)={}&1+n_{\rm lab}+\ind\{\neg J\}+\ind\{\neg P\} \nonumber\\
+ &+d_{\rm vital\ review}+d_{\rm vital\ class}+d_{\rm team}
+      +d_{\rm ECG\ review}+d_{\rm ECG\ plan}.
+ \label{eq:debt}
+\end{align}
+Here $n_{\rm lab}$ counts unreviewed measurements and each $d$ is one if its applicable requirement is outstanding. The leading one reserves the act of finishing. The classification of vital evidence must refer to the current view. An updated judgment invalidates a plan recorded before that judgment. A qualified ending has $D_x=0$. A premature ending is handled separately.
+
+The count describes dependencies. One decision can clear several conditions, and an unnecessary restatement can reopen an obligation. For example, if the plan and judgment are both consistent, entering the same judgment again makes the plan stale. Consequently $D_x$ is neither a minimum number of actions nor a calibrated probability of success.
+
+Define $\Phi_x(s)=\rho^{D_x(s)}$ with $\rho=0.9$. For an available, preserving action let $D'=D_x(T_x(s,a))$, except that we set $D'=D_x(s)-1$ on the recorded reveal. Credit is
+\begin{equation}
+ c_x(s,a)=
+ \begin{cases}
+ [\rho^{D'}-\rho^{D_x(s)}]_+,&\text{available and preserving},\\
+ 0,&\text{unavailable or destructive}.
+ \end{cases}
+ \label{eq:progress}
+\end{equation}
+The reveal convention gives the action credit for advancing the observation phase without rewarding a favorable hidden result. When credit is zero we retain the transition type, since an idle action, a regression and an early finish have different consequences.
+
+\subsection{What the potential changes}
+\label{sec:ranking}
+For a fixed start, an undiscounted sum of raw potential differences telescopes to $\Phi_x(s_T)-\Phi_x(s_0)$. Two trajectories ending at the same potential would receive the same accumulated difference, however different their intermediate decisions. Using that sum as the sole trajectory score could erase the very contrast we want to teach.
+
+ViaMed uses the differences to identify and order candidates at a shared state. For $0<\rho<1$, the function $d\mapsto\rho^d$ is strictly decreasing. Thus a preserving candidate has positive credit exactly when $D'<D_x(s)$. Among positive candidates, $c_x(s,a)>c_x(s,b)$ if and only if $D'_a<D'_b$. The equality and zero sets are also unchanged as $\rho$ varies in this open interval. Under fixed labels, candidate rules and tie breaking, replacing $0.9$ with another such base leaves the selected pairs unchanged in exact arithmetic.
+
+This observation locates the operative modeling choice. The definition of an obligation, its dependencies and the choice of competing actions affect the training examples. The magnitude of the exponential difference does not weight the pair loss. A direct integer comparison supplies a useful implementation check. An empirical comparison against an algorithm that uses different dependencies would address a separate scientific question.
+
+\subsection{Selecting histories and competing actions}
+We draw training histories from two sources. A completion witness is a rule-supported sequence showing one way to reach an accepted terminal. For recovery roots we include the initial history, the state before completion and a rotating intermediate state when available. Following a corrected judgment, the plan state has priority. Ordinary witnesses supply post-reveal landmarks for judgment, planning and completion. An additional prefix can come from the sampled trajectories, rotating among first post-reveal instances of an unavailable action, destruction, no change or regression from a correct assessment. The update keeps up to four distinct prefixes.
+
+At a selected history the default preferred action has highest positive credit, with the policy probability breaking ties before fixed catalog order. The negative pool includes the most probable zero-credit alternative, a preserving regression, and a destructive choice when present. We also reserve comparisons for competing decisions. After both reviews, a supported judgment can be contrasted directly with the opposite flag. At a ready state, finishing competes with reversing a correct judgment. In other eligible states, progress can compete with an incorrect assessment. The implementation removes duplicate ordered pairs and retains at most three per prefix.
+
+\begin{table}[tbp]
+\caption{Illustrative local comparisons with the repeat visible and contextual obligations met. The action codes are defined in Appendix~\ref{app:catalog}. A comparison is local to one patient and one history.}
+\label{tab:pairs}
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}@{}}
+\toprule
+History & Example pair $(a^+,a^-)$ & Decision represented\\
+\midrule
+Excursion present, opposite flag recorded & \act{A08} versus \act{A09} & Correct the laboratory judgment.\\
+Judgment corrected, plan obsolete & \act{A11} versus \act{A13} & Resolve the dependent plan before closing.\\
+Current plan consistent, all fields ready & \act{A13} versus \act{A09} & Finish without reversing a supported judgment.\\
+No excursion, no red trigger, incompatible plan & \act{A10} versus \act{A11} & Choose the plan indicated by the current evidence.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Optimization and comparison arms}
+For pair $(a^+,a^-)$, let $p_+$ and $p_-$ be the two sequence probabilities at the same history. We minimize the conditional log loss
+\begin{equation}
+ \ell_{\rm pair}=-\log\frac{p_+}{p_++p_-}
+       =\log\!\left(1+\exp\{\ell_\theta(a^-)-\ell_\theta(a^+)\}\right).
+ \label{eq:pair}
+\end{equation}
+The log-probability derivatives are $-q$ and $q$ with $q=p_-/(p_++p_-)$. A strongly preferred wrong action therefore supplies a larger correction than an alternative already disfavored. Each prefix contributes its mean pair loss, and we average over contributing prefixes to obtain $\mathcal L_{\rm pair}$. This weighting prevents a prefix with three comparisons from automatically receiving three times the weight of a prefix with one.
+
+Let $\mathcal K=\KL(\pi_{\SFT}\,\|\,\pi_\theta)$ at the scheduled reference anchor, including residual probability outside the catalog. We use the common regularizer to limit drift from the starting policy. The nested training objectives are
+\begin{align}
+ \mathcal L_{\rm Terminal} &= \mathcal L_{\rm out}+0.02\,\mathcal K,\nonumber\\
+ \mathcal L_{\rm Boundary} &= \mathcal L_{\rm Terminal}+\widehat{\mathcal L}_{\rm bnd},\nonumber\\
+ \mathcal L_{\rm ViaMed} &= \mathcal L_{\rm Boundary}+0.1\,\mathcal L_{\rm pair}.
+ \label{eq:arms}
+\end{align}
+The anchor is shared to avoid confounding the feedback comparison with a change of regularization. ViaMed uses extra information from the witness and executable transition rules. The difference from Boundary therefore estimates the effect of the full pairing procedure under a matched schedule. It would take a further control using identical witness access to isolate the choice of pairs.

@@ -1,0 +1,18 @@
+{
+  "source": {
+    "build_basic.py": "da10551c38c6811cc849495e22797cc757a2989571b83c1d90cb0b6efba39473",
+    "evaluate_basic.py": "76d81497f5a6d41435196457d4e51fe2fc5eb281ba30d1b4ad5e36504ab00bc0",
+    "launch.py": "7398db7662be348b495ffce059ff2b4efe6179de97dae663669fae548e100708",
+    "train.py": "058e52cadf0c5df4f1cedb3617b080a5cd5370b77d36c463b82e62d4f11d1a1f"
+  },
+  "dependencies": {
+    "/home/liuyuli/code-ty/6/scripts/viamed_crosscomplaint_original_recipe_v1/env.py": "2e04170879c4be1e61eceb84570d43c04a095286df00103def4f820bb26b93ab",
+    "/home/liuyuli/code-ty/6/scripts/viamed_crosscomplaint_original_recipe_v1/build.py": "158c0c8c3513212bdb5407203c194648138fd6ae675a99e18d7ea28ae18cd2de",
+    "/home/liuyuli/code-ty/6/scripts/viamed_crosscomplaint_original_recipe_v1/target_loss.py": "7aa6edbf61e75efc2e830d03d93fe93db11abe9bccdec9c73e0e804bb29f0ee6",
+    "/home/liuyuli/code-ty/6/scripts/viamed_crosscomplaint_original_recipe_v1/launch.py": "cca9b5c00d70f5ea22a24dbc5845078eb82f44fe5896f2c117d5fb29041fa7be",
+    "/home/liuyuli/code-ty/6/2/scripts/sft_v2_format.py": "bea61ac274a455f3f77f00442085bb5338d20fe171979a7a8ca616f0e6791510",
+    "/home/liuyuli/code-ty/6/2/configs/sft_viamed_fresh_split_v1.json": "a1fa9d24c0de2aa731759bfccbe2fe1f7f094a4fa927e40cdfd846a171e09936"
+  },
+  "protocol_sha256": "0c5b60d433aecbe105035ac34c93ac0506647d08639e5fb7fd0e156e1bb2158a",
+  "created": 1796304472.3366063
+}

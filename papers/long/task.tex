@@ -1,0 +1,57 @@
+\section{A patient-conditioned evidence review task}
+\label{sec:task}
+\subsection{Observations and decisions occur on different clocks}
+Let $x$ denote a patient record containing two measurements of the same laboratory item, associated reference bounds, and contextual evidence. For measurement $i$, write $t_i$ for the observation time and $u_i$ for the time at which the result is available. We require $t_1<t_2$, $u_1<u_2$, and $t_i\leq u_i$. These conditions permit the second sample to be collected before the first result becomes available. We align the visible context to result availability. Ordering by sample collection alone could expose a result before it could have been reviewed.
+
+A policy step represents a decision in this recorded timeline. The initial view contains the first measurement. A request followed by the recorded reveal advances the view to the second availability time. The agent cannot change either measurement. For a numeric value $z_i$ with available lower and upper bounds $\ell_i$ and $b_i$, the task defines
+\begin{equation}
+ e_i=\ind\{(\ell_i\text{ exists and } z_i<\ell_i)
+              \ \lor\ (b_i\text{ exists and }z_i>b_i)\},\qquad
+ y=e_1\lor e_2 .
+ \label{eq:target}
+\end{equation}
+Each measurement has at least one bound. We use \emph{excursion} for a value outside an available bound. A negative flag means that the available bounds reveal no excursion. It makes no statement about disease status. The two flags remain separate in the analysis because an earlier excursion can disappear by the second measurement.
+
+\subsection{The state and the completion predicate}
+At decision $t$ the environment maintains $s_t=(o_t,m_t,h_t)$, where $o_t$ is the visible record, $m_t$ records review and decision fields, and $h_t$ is the action history. The policy sees the rendered case and action history. The environment applies the selected action using $s_{t+1}=T_x(s_t,a_t)$. Two histories can have identical review fields and still yield different choices under a language model. We retain the history when scoring alternatives.
+
+Let $L$ mean that the repeat is visible and both measurements have been reviewed. Let $J$ require $L$ and an assessment consistent with $y$. Let $P$ require $J$, the corresponding plan for the current context, and a plan entry after the latest judgment. Let $U$ represent the required review and classification of current vital evidence together with the indicated team review, and let $E$ represent the acquisition review and interpretation plan when an electrocardiogram (ECG) is recorded. We write
+\begin{equation}
+ R_x(s)=L\land J\land P\land U\land E .
+ \label{eq:ready}
+\end{equation}
+The fields in $R_x$ describe whether the checklist is satisfied. A successful episode additionally requires the policy to select the designated finish action \act{A13} when $R_x$ is true. An early \act{A13} or an unsupported \act{A12} closes the task unsuccessfully. A state with satisfied fields can still reach the action limit. This produces a distinct failure mode.
+
+\begin{table}[tbp]
+\caption{Controlled starts for one patient. All variants share the underlying observations and the evaluation policy. Each interrupted start tests one family of errors.}
+\label{tab:starts}
+\centering\small
+\begin{tabular}{@{}p{.18\linewidth}p{.42\linewidth}p{.32\linewidth}@{}}
+\toprule
+Start & State supplied to the policy & What remains to be done\\
+\midrule
+Ordinary & First record available, empty action history. & Obtain the repeat, review evidence, decide and finish.\\
+Judgment & Required reviews recorded, opposite laboratory judgment supplied. & Change the judgment and enter the dependent plan.\\
+Plan & Reviews and judgment correct, conflicting plan supplied. & Replace the plan without disturbing the judgment.\\
+Missing review & Both laboratory reviews, judgment and plan supplied. Context reviews absent. & Review current vital evidence and any required ECG context, then finish.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Preserving a route and making progress}
+We distinguish three questions about a nonterminal state. Is there a legal completion? Is the checklist already satisfied? Will the current policy actually finish? For a budget of $b$ further actions, define
+\begin{equation}
+ V_x^{(b)}(s)=\ind\bigl\{\exists\, k\leq b,\ a_{1:k}\ \text{such that the continuation
+ reaches a qualified terminal}\bigr\}.
+ \label{eq:viable}
+\end{equation}
+The unbounded version $V_x(s)$ allows any finite $k$. A qualified terminal is assigned value one, with $k=0$ permitted. A wrong terminal is absorbing with value zero. At active states in this task, a finite continuation can be constructed by obtaining the repeat if necessary, reviewing the evidence, writing the correct judgment, updating the plan and finishing. Existing wrong fields can be overwritten. Thus unbounded reachability frequently stays at one even when the policy makes poor decisions. The finite-budget condition is stronger. Our training rule does not solve a separate finite-horizon search at each decision.
+
+Suppose an excursion has been observed and contextual reviews are complete. A correct judgment followed by an inconsistent plan can be repaired by \act{A11} followed by \act{A13}. Repeating a completed review also preserves a possible route, but the plan still needs to be entered. With only two actions left, this repetition consumes the last opportunity to complete the repair. A premature finish makes recovery impossible immediately. These alternatives motivate separate terms for destructive endings and for progress among actions that keep the episode open.
+
+
+
+\subsection{A paired intervention on history}
+For each patient we instantiate the four starts in \tref{tab:starts}. The ordinary episode begins before repeat revelation. The other three start after an imposed prefix. In the judgment condition the supplied assessment is the opposite of the reference flag. In the plan condition the prefix contains a correct judgment and one incompatible plan. In the missing-review condition all primary laboratory decisions are already correct, but the contextual reviews have been omitted. This last family can require more than one action even though it represents a single kind of interruption.
+
+These interventions hold patient identity fixed and change the history presented to the policy. They measure response to a defined error when the model inherits it. Errors made spontaneously by a policy can have a different distribution. We consequently report ordinary completion and conditional recovery with separate denominators. No estimated clinical frequency is assigned to the injected errors.

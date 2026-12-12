@@ -1,0 +1,57 @@
+{
+  "base": "/home/liuyuli/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c",
+  "initialization": "official base, fresh all-parameter training",
+  "training": {
+    "epochs": 1,
+    "seed": 20261012,
+    "microbatch_size": 4,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "max_sequence_tokens": 2048,
+    "dtype": "bfloat16",
+    "optimizer": "AdamW",
+    "lr_schedule": "constant",
+    "target_only_loss": true,
+    "checkpoint_fractions": [
+      1.0
+    ],
+    "checkpoint_updates": [
+      1356
+    ],
+    "order": "one seed-fixed shuffle; every frozen training row exactly once"
+  },
+  "dataset": "/home/liuyuli/code-ty/6/processed/viamed_crosscomplaint_basic_flow_sft_v1",
+  "dataset_receipt_sha256": "d5fe43c0de3ad85ee2ae097de0baf5627509c099493213c109826407450840d9",
+  "source": {
+    "build_basic.py": "da10551c38c6811cc849495e22797cc757a2989571b83c1d90cb0b6efba39473",
+    "evaluate_basic.py": "76d81497f5a6d41435196457d4e51fe2fc5eb281ba30d1b4ad5e36504ab00bc0",
+    "launch.py": "7398db7662be348b495ffce059ff2b4efe6179de97dae663669fae548e100708",
+    "train.py": "058e52cadf0c5df4f1cedb3617b080a5cd5370b77d36c463b82e62d4f11d1a1f"
+  },
+  "dependencies": {
+    "/home/liuyuli/code-ty/6/scripts/viamed_crosscomplaint_original_recipe_v1/env.py": "2e04170879c4be1e61eceb84570d43c04a095286df00103def4f820bb26b93ab",
+    "/home/liuyuli/code-ty/6/scripts/viamed_crosscomplaint_original_recipe_v1/build.py": "158c0c8c3513212bdb5407203c194648138fd6ae675a99e18d7ea28ae18cd2de",
+    "/home/liuyuli/code-ty/6/scripts/viamed_crosscomplaint_original_recipe_v1/target_loss.py": "7aa6edbf61e75efc2e830d03d93fe93db11abe9bccdec9c73e0e804bb29f0ee6",
+    "/home/liuyuli/code-ty/6/scripts/viamed_crosscomplaint_original_recipe_v1/launch.py": "cca9b5c00d70f5ea22a24dbc5845078eb82f44fe5896f2c117d5fb29041fa7be",
+    "/home/liuyuli/code-ty/6/2/scripts/sft_v2_format.py": "bea61ac274a455f3f77f00442085bb5338d20fe171979a7a8ca616f0e6791510",
+    "/home/liuyuli/code-ty/6/2/configs/sft_viamed_fresh_split_v1.json": "a1fa9d24c0de2aa731759bfccbe2fe1f7f094a4fa927e40cdfd846a171e09936"
+  },
+  "train_rows": 10844,
+  "optimizer_updates": 1356,
+  "eligibility": "same-item/unit/fluid reference-supported serial results and an independent finite visible vital observation",
+  "checkpoint_selection": "predeclared final update 1356, one canonical-only epoch",
+  "execution_adaptations": [
+    "two-device layer placement",
+    "nonreentrant gradient checkpointing",
+    "AdamW foreach=False",
+    "lazy encoding",
+    "target-position-only equivalent causal CE",
+    "base-only diagnostic outside optimizer startup path"
+  ],
+  "equivariance_receipt": "/home/liuyuli/code-ty/6/reports/viamed_crosscomplaint_original_recipe_v1_sparse_equivalence.json",
+  "test_accessed_by_training": false,
+  "test_model_evaluated": false,
+  "rl_started": false
+}

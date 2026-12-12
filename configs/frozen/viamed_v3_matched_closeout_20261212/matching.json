@@ -1,0 +1,24 @@
+{
+  "via_med_release_sha256": "7ee7a80e8ed15f1d816d2d0a640c8fc57b459c89dd4e964f2e83f42a6db845a8",
+  "common_sft": "/home/liuyuli/code-ty/6/outputs/viamed_crosscomplaint_basic_flow_sft_v1/shared_sft/checkpoint-0001356",
+  "seed": 20261091,
+  "updates_per_rl_arm": 128,
+  "G": 8,
+  "H": 24,
+  "schedule_sha256": "f4205713b394ac68c672d003d63f5c8df33b733ea9a3e2d29969e97812aad8d3",
+  "states_sha256": "d2df547cfa1fc03e66c0409849b8803c25fb60a135a43feb912d6e21b52ff785",
+  "manifest_sha256": "0c5b0f75d1d4f97ab85fcbd205cc9659eb29a3133e20ebe70432444ad709d6d5",
+  "reference_distributions_identical": true,
+  "controller_off": true,
+  "action_interface": "full catalog normalized sequence+EOS",
+  "development_only": true,
+  "test_used": false,
+  "compute_policy": "match updates and root rollouts; report method overhead",
+  "historical_boundary_replaced_in_matched_table": true,
+  "historical_boundary_preserved": true,
+  "existing_v3_reused": true,
+  "new_arms": [
+    "terminal",
+    "boundary"
+  ]
+}

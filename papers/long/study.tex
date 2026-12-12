@@ -1,0 +1,78 @@
+\section{Cohort and experimental design}
+\label{sec:study}
+\subsection{Record selection}
+We derive the task from the MIMIC-IV data ecosystem \citep{johnson2023}, using electronic records from emergency department (ED), hospital and intensive care unit (ICU) contexts. The extraction uses the local MIMIC-IV v3.1 data and, where available, ECG acquisition metadata. Each observation is represented as text. No ECG waveform is interpreted by the model. Context labels identify different sources of observation within the data collection. They do not correspond to independent institutions.
+
+The two measurements must agree in item identity, specimen fluid and unit. The extractor requires usable numeric values, reference information and ordered times as described in \sref{sec:task}. Contextual evidence at the repeat view must include a usable vital observation or recorded trigger. The task preserves incomplete vital evidence. Records with no contextual evidence for this comparison are outside the cohort.
+
+\begin{table}[tbp]
+\caption{Patients by partition and source context. The four partitions are patient-disjoint. Each patient contributes one record pair.}
+\label{tab:data}
+\centering\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Partition & ED & Hospital & ICU & Total\\
+\midrule
+Training & 279 & 340 & 337 & 956\\
+SFT validation & 32 & 32 & 31 & 95\\
+Development & 100 & 100 & 100 & 300\\
+Locked test & 100 & 100 & 100 & 300\\
+\midrule
+Total & 511 & 572 & 568 & 1,651\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Selection cycles across strata defined by the final vital category and the two reference flags, using deterministic ordering within cells and rotating across sources. Patient uniqueness and source quotas are enforced. The resulting development cohort gives equal weight to the three contexts. Consequently the measured rates describe this constructed case mix. Their interpretation in a population with a different mix would require the appropriate sampling weights.
+
+\subsection{The common supervised starting point}
+We fine-tune all parameters of Qwen3-4B \citep{yang2025} on 10,844 deduplicated next-action examples from canonical workflows. The loss applies to the target action tokens. SFT sees how to review and finish an ordinary case. The training rows do not explicitly teach recovery from the three injected error prefixes. This design lets the ordinary policy serve as a reference for the value of subsequent recovery training. The comparison also changes exposure to interrupted histories, which matters when interpreting a gain over SFT.
+
+The supervised run makes one seed-fixed pass over the examples. We use the final checkpoint at update 1,356 for evaluation and initialization of each RL policy. The 95-patient validation partition is distinct from the 300 patients used to report development performance. The 300 locked records do not enter any result in this manuscript.
+
+\begin{table}[tbp]
+\caption{Optimization settings. All RL variants use the same initialization and scheduled roots. The number of training examples and the number of patient roots have different units.}
+\label{tab:settings}
+\small\centering
+\begin{tabular}{@{}p{.29\linewidth}p{.30\linewidth}p{.32\linewidth}@{}}
+\toprule
+Setting & Supervised learning & Reinforcement learning\\
+\midrule
+Initialization & Qwen3-4B & Final supervised weights\\
+Schedule & 10,844 examples, one epoch & 128 distinct patient roots\\
+Updates & 1,356 & 128 per policy\\
+Batch construction & 4 examples, 2 accumulations & 8 sampled trajectories per root\\
+Learning rate & Constant $2\times 10^{-5}$ & $10^{-6}$\\
+Optimizer & AdamW & AdamW\\
+Decay and gradient clip & 0.01 and 1.0 & 0.01 and 1.0\\
+Precision & BF16 & FP32 state, BF16 forward\\
+Sequence limit & 2,048 tokens & 24 new actions per trajectory\\
+Random seed & 20261012 & 20261091\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matching the reinforcement learning comparison}
+The frozen schedule contains 55 ordinary roots, 12 control roots without a reference excursion, 21 judgment errors, 20 plan errors and 20 missing reviews. The comparison holds fixed the 128 roots, their order, the supervised weights, optimizer settings, reference distributions, action catalog and evaluation manifest. Each policy draws fresh trajectories. Differences in visited histories are a consequence of training and should not be removed by forcing all policies to follow a single saved rollout.
+
+Matching updates and root-level samples leaves a computational difference. ViaMed scores additional histories and differentiates selected comparisons. We count forward calls, processed input tokens and accumulated training-step time separately from the number of sampled episodes. A comparison at fixed execution time would answer a different question from a comparison at fixed patient exposure.
+
+We designate the current ViaMed checkpoint as version 3 (v3) to distinguish it from development variants. At the analysis cutoff, complete matched development outcomes were available for SFT and v3. The 128-update Terminal and Boundary evaluations under this schedule had no complete result in the evidence file. We present their specifications in Equation~\eqref{eq:arms} and keep earlier runs in a separate development analysis.
+
+\subsection{Evaluation and endpoints}
+The model greedily selects the highest-scoring complete action using Equation~\eqref{eq:score}. Every policy scores the same 22 options. No inference-time controller blocks early endings, enforces progress or supplies the witness. The environment subsequently determines whether the choice was available and what happened. This protocol tests learned preferences within a catalog. It cannot estimate how often unrestricted text generation would leave that catalog.
+
+For patient $i$ let $C_i$ denote ordinary success and $Y_{ib}$ denote success from interrupted start $b\in\{1,2,3\}$. We report
+\begin{equation}
+ \widehat p_{\rm ordinary}=\frac{1}{n}\sum_i C_i,\qquad
+ \widehat p_{\rm recovery}=\frac{1}{n}\sum_i \frac{1}{3}\sum_{b=1}^3Y_{ib}.
+ \label{eq:endpoints}
+\end{equation}
+Every patient has three interrupted starts, so the second mean is also the fraction of 900 successful episodes. We do not pool the four starts into a single headline rate. Doing so would assign three quarters of the weight to synthetic interruptions without evidence that this reflects their prevalence.
+
+We measure premature terminal decisions, action-limit truncation, evidence review status, final judgment agreement, and checklist eligibility. Episodes are replayed in order to locate the first eligible state, record the next action and identify any later loss of eligibility. We also count a patient once if at least one interrupted episode succeeds. This last quantity identifies whether a method gains broadly across patients or repeatedly on a smaller subset.
+
+\subsection{Paired estimates and uncertainty}
+For each endpoint we subtract the two policies' outcomes within patient before averaging. We resample 300 patient indices with replacement 5,000 times using seed 20261212. For recovery the three starts remain together in every replicate. We report percentile intervals for the paired differences in percentage points. They describe sampling variation across these patients at the recorded weights. They exclude variation across training runs and the effect of selecting methods after inspecting development results.
+
+The serial-pattern, training-coverage and eligibility analyses were motivated by the observed outcomes. They are exploratory. We provide the underlying counts and denominators so that their predictions can be checked on a locked cohort without selecting a new subgroup after evaluation.

@@ -1,0 +1,1988 @@
+{
+  "created_utc": "2026-12-12T03:34:42.641390+00:00",
+  "test_used": false,
+  "methods": {
+    "sft": {
+      "by_family": {
+        "composite_recovery": {
+          "tasks": 239,
+          "patients": 239,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.05439330543933057,
+            "action_count": 2.1631799163179917
+          }
+        },
+        "simple_recovery": {
+          "tasks": 900,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 1.3333333333333288
+          }
+        },
+        "clean": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 213,
+          "patient_macro": {
+            "qualified_completion": 0.71,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 0.29,
+            "unqualified_finalize": 0.29,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.01725108225108225,
+            "action_count": 11.56
+          }
+        }
+      },
+      "by_branch": {
+        "assessment_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 2.0
+          }
+        },
+        "disposition_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 1.0
+          }
+        },
+        "omitted_evidence_completion": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 1.0
+          }
+        }
+      },
+      "by_domain": {
+        "ed": {
+          "composite_recovery": {
+            "tasks": 88,
+            "patients": 88,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.06818181818181816,
+              "action_count": 2.2045454545454546
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0,
+              "action_count": 1.3333333333333317
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 63,
+            "patient_macro": {
+              "qualified_completion": 0.63,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.37,
+              "unqualified_finalize": 0.37,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.03735930735930735,
+              "action_count": 12.06
+            }
+          }
+        },
+        "hospital": {
+          "composite_recovery": {
+            "tasks": 75,
+            "patients": 75,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.04,
+              "action_count": 2.12
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0,
+              "action_count": 1.3333333333333317
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 76,
+            "patient_macro": {
+              "qualified_completion": 0.76,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.24,
+              "unqualified_finalize": 0.24,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.01075757575757576,
+              "action_count": 11.31
+            }
+          }
+        },
+        "icu": {
+          "composite_recovery": {
+            "tasks": 76,
+            "patients": 76,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.05263157894736842,
+              "action_count": 2.1578947368421053
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0,
+              "action_count": 1.3333333333333317
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 74,
+            "patient_macro": {
+              "qualified_completion": 0.74,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.26,
+              "unqualified_finalize": 0.26,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0036363636363636364,
+              "action_count": 11.31
+            }
+          }
+        }
+      }
+    },
+    "historical_boundary": {
+      "by_family": {
+        "composite_recovery": {
+          "tasks": 239,
+          "patients": 239,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 0.9372384937238494,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.05439330543933057,
+            "action_count": 2.6694560669456067
+          }
+        },
+        "simple_recovery": {
+          "tasks": 900,
+          "patients": 300,
+          "qualified": 32,
+          "patient_macro": {
+            "qualified_completion": 0.03555555555555556,
+            "repair_selected": 0.03555555555555556,
+            "post_repair_continuation": 0.03555555555555556,
+            "destructive": 0.9644444444444445,
+            "unqualified_finalize": 0.9644444444444445,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0022222222222222227,
+            "action_count": 1.4788888888888871
+          }
+        },
+        "clean": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 242,
+          "patient_macro": {
+            "qualified_completion": 0.8066666666666666,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 0.19,
+            "unqualified_finalize": 0.16666666666666666,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0033333333333333335,
+            "no_progress_rate": 0.020382395382395384,
+            "action_count": 11.62
+          }
+        }
+      },
+      "by_branch": {
+        "assessment_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0011111111111111111,
+            "action_count": 2.12
+          }
+        },
+        "disposition_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 32,
+          "patient_macro": {
+            "qualified_completion": 0.10666666666666667,
+            "repair_selected": 0.10666666666666667,
+            "post_repair_continuation": 0.10666666666666667,
+            "destructive": 0.8933333333333333,
+            "unqualified_finalize": 0.8933333333333333,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 1.1066666666666667
+          }
+        },
+        "omitted_evidence_completion": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.005555555555555555,
+            "action_count": 1.21
+          }
+        }
+      },
+      "by_domain": {
+        "ed": {
+          "composite_recovery": {
+            "tasks": 88,
+            "patients": 88,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 0.9431818181818182,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.06818181818181816,
+              "action_count": 2.6704545454545454
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 10,
+            "patient_macro": {
+              "qualified_completion": 0.03333333333333333,
+              "repair_selected": 0.03333333333333333,
+              "post_repair_continuation": 0.03333333333333333,
+              "destructive": 0.9666666666666669,
+              "unqualified_finalize": 0.9666666666666669,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0,
+              "action_count": 1.463333333333333
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 73,
+            "patient_macro": {
+              "qualified_completion": 0.73,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.27,
+              "unqualified_finalize": 0.24,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.03931734931734931,
+              "action_count": 12.03
+            }
+          }
+        },
+        "hospital": {
+          "composite_recovery": {
+            "tasks": 75,
+            "patients": 75,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 0.9333333333333333,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.04,
+              "action_count": 2.6533333333333333
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 8,
+            "patient_macro": {
+              "qualified_completion": 0.026666666666666665,
+              "repair_selected": 0.026666666666666665,
+              "post_repair_continuation": 0.026666666666666665,
+              "destructive": 0.9733333333333336,
+              "unqualified_finalize": 0.9733333333333336,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0022222222222222222,
+              "action_count": 1.4699999999999998
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 85,
+            "patient_macro": {
+              "qualified_completion": 0.85,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.15,
+              "unqualified_finalize": 0.14,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.011526806526806528,
+              "action_count": 11.36
+            }
+          }
+        },
+        "icu": {
+          "composite_recovery": {
+            "tasks": 76,
+            "patients": 76,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 0.9342105263157895,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.05263157894736842,
+              "action_count": 2.6842105263157894
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 14,
+            "patient_macro": {
+              "qualified_completion": 0.04666666666666666,
+              "repair_selected": 0.04666666666666666,
+              "post_repair_continuation": 0.04666666666666666,
+              "destructive": 0.9533333333333335,
+              "unqualified_finalize": 0.9533333333333335,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0044444444444444444,
+              "action_count": 1.5033333333333332
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 84,
+            "patient_macro": {
+              "qualified_completion": 0.84,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.15,
+              "unqualified_finalize": 0.12,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.01,
+              "no_progress_rate": 0.010303030303030303,
+              "action_count": 11.47
+            }
+          }
+        }
+      }
+    },
+    "historical_viamed": {
+      "by_family": {
+        "composite_recovery": {
+          "tasks": 239,
+          "patients": 239,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.6736401673640168,
+            "post_repair_continuation": 0.6736401673640168,
+            "destructive": 0.4769874476987448,
+            "unqualified_finalize": 0.4476987447698745,
+            "malformed": 0.0,
+            "unavailable": 0.0041841004184100415,
+            "truncated": 0.5188284518828452,
+            "no_progress_rate": 0.18553773934180567,
+            "action_count": 15.384937238493723
+          }
+        },
+        "simple_recovery": {
+          "tasks": 900,
+          "patients": 300,
+          "qualified": 31,
+          "patient_macro": {
+            "qualified_completion": 0.034444444444444444,
+            "repair_selected": 0.3044444444444445,
+            "post_repair_continuation": 0.3044444444444445,
+            "destructive": 0.8488888888888877,
+            "unqualified_finalize": 0.819999999999999,
+            "malformed": 0.0,
+            "unavailable": 0.0022222222222222222,
+            "truncated": 0.11444444444444436,
+            "no_progress_rate": 0.053940637754150075,
+            "action_count": 5.372222222222231
+          }
+        },
+        "clean": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 253,
+          "patient_macro": {
+            "qualified_completion": 0.8433333333333334,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 0.15666666666666668,
+            "unqualified_finalize": 0.15666666666666668,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.017810522810522807,
+            "action_count": 11.68
+          }
+        }
+      },
+      "by_branch": {
+        "assessment_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.36333333333333334,
+            "post_repair_continuation": 0.36333333333333334,
+            "destructive": 0.74,
+            "unqualified_finalize": 0.6933333333333334,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.26,
+            "no_progress_rate": 0.06930561137498474,
+            "action_count": 8.813333333333333
+          }
+        },
+        "disposition_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 31,
+          "patient_macro": {
+            "qualified_completion": 0.10333333333333333,
+            "repair_selected": 0.55,
+            "post_repair_continuation": 0.55,
+            "destructive": 0.8133333333333334,
+            "unqualified_finalize": 0.7733333333333333,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.08333333333333333,
+            "no_progress_rate": 0.08584963522079891,
+            "action_count": 5.166666666666667
+          }
+        },
+        "omitted_evidence_completion": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 0.9933333333333333,
+            "unqualified_finalize": 0.9933333333333333,
+            "malformed": 0.0,
+            "unavailable": 0.006666666666666667,
+            "truncated": 0.0,
+            "no_progress_rate": 0.006666666666666666,
+            "action_count": 2.1366666666666667
+          }
+        }
+      },
+      "by_domain": {
+        "ed": {
+          "composite_recovery": {
+            "tasks": 88,
+            "patients": 88,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.6704545454545454,
+              "post_repair_continuation": 0.6704545454545454,
+              "destructive": 0.5227272727272727,
+              "unqualified_finalize": 0.5,
+              "malformed": 0.0,
+              "unavailable": 0.011363636363636364,
+              "truncated": 0.4659090909090909,
+              "no_progress_rate": 0.1454290804303118,
+              "action_count": 15.056818181818182
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 9,
+            "patient_macro": {
+              "qualified_completion": 0.03,
+              "repair_selected": 0.22333333333333338,
+              "post_repair_continuation": 0.22333333333333338,
+              "destructive": 0.8833333333333334,
+              "unqualified_finalize": 0.8566666666666667,
+              "malformed": 0.0,
+              "unavailable": 0.006666666666666666,
+              "truncated": 0.07999999999999999,
+              "no_progress_rate": 0.046632876382876394,
+              "action_count": 4.430000000000003
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 74,
+            "patient_macro": {
+              "qualified_completion": 0.74,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.26,
+              "unqualified_finalize": 0.26,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.03903762903762903,
+              "action_count": 12.36
+            }
+          }
+        },
+        "hospital": {
+          "composite_recovery": {
+            "tasks": 75,
+            "patients": 75,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.6533333333333333,
+              "post_repair_continuation": 0.6533333333333333,
+              "destructive": 0.49333333333333335,
+              "unqualified_finalize": 0.4666666666666667,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.5066666666666667,
+              "no_progress_rate": 0.21694922913343967,
+              "action_count": 14.92
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 8,
+            "patient_macro": {
+              "qualified_completion": 0.026666666666666665,
+              "repair_selected": 0.34333333333333343,
+              "post_repair_continuation": 0.34333333333333343,
+              "destructive": 0.8500000000000001,
+              "unqualified_finalize": 0.8200000000000002,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.12333333333333335,
+              "no_progress_rate": 0.052033669264807354,
+              "action_count": 5.6766666666666685
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 91,
+            "patient_macro": {
+              "qualified_completion": 0.91,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.09,
+              "unqualified_finalize": 0.09,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.01075757575757576,
+              "action_count": 11.33
+            }
+          }
+        },
+        "icu": {
+          "composite_recovery": {
+            "tasks": 76,
+            "patients": 76,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.6973684210526315,
+              "post_repair_continuation": 0.6973684210526315,
+              "destructive": 0.40789473684210525,
+              "unqualified_finalize": 0.3684210526315789,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.5921052631578947,
+              "no_progress_rate": 0.20098116368179103,
+              "action_count": 16.223684210526315
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 14,
+            "patient_macro": {
+              "qualified_completion": 0.04666666666666666,
+              "repair_selected": 0.34666666666666673,
+              "post_repair_continuation": 0.34666666666666673,
+              "destructive": 0.8133333333333335,
+              "unqualified_finalize": 0.7833333333333335,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.14000000000000004,
+              "no_progress_rate": 0.06315536761476659,
+              "action_count": 6.009999999999998
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 88,
+            "patient_macro": {
+              "qualified_completion": 0.88,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.12,
+              "unqualified_finalize": 0.12,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0036363636363636364,
+              "action_count": 11.35
+            }
+          }
+        }
+      }
+    },
+    "viamed_v2": {
+      "by_family": {
+        "simple_recovery": {
+          "tasks": 900,
+          "patients": 300,
+          "qualified": 455,
+          "patient_macro": {
+            "qualified_completion": 0.5055555555555558,
+            "repair_selected": 0.65,
+            "post_repair_continuation": 0.6355555555555555,
+            "destructive": 0.4199999999999998,
+            "unqualified_finalize": 0.4199999999999998,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.07444444444444441,
+            "no_progress_rate": 0.09597450896856936,
+            "action_count": 5.617777777777764
+          }
+        },
+        "clean": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 231,
+          "patient_macro": {
+            "qualified_completion": 0.77,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 0.23,
+            "unqualified_finalize": 0.23,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0179018204018204,
+            "action_count": 11.836666666666666
+          }
+        }
+      },
+      "by_branch": {
+        "assessment_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 62,
+          "patient_macro": {
+            "qualified_completion": 0.20666666666666667,
+            "repair_selected": 0.43666666666666665,
+            "post_repair_continuation": 0.43666666666666665,
+            "destructive": 0.7933333333333333,
+            "unqualified_finalize": 0.7933333333333333,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 3.0533333333333332
+          }
+        },
+        "disposition_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 238,
+          "patient_macro": {
+            "qualified_completion": 0.7933333333333333,
+            "repair_selected": 0.82,
+            "post_repair_continuation": 0.82,
+            "destructive": 0.20666666666666667,
+            "unqualified_finalize": 0.20666666666666667,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0013333333333333335,
+            "action_count": 2.4
+          }
+        },
+        "omitted_evidence_completion": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 155,
+          "patient_macro": {
+            "qualified_completion": 0.5166666666666667,
+            "repair_selected": 0.6933333333333334,
+            "post_repair_continuation": 0.65,
+            "destructive": 0.26,
+            "unqualified_finalize": 0.26,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.22333333333333333,
+            "no_progress_rate": 0.2865901935723749,
+            "action_count": 11.4
+          }
+        }
+      },
+      "by_domain": {
+        "ed": {
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 133,
+            "patient_macro": {
+              "qualified_completion": 0.4433333333333332,
+              "repair_selected": 0.5899999999999997,
+              "post_repair_continuation": 0.5566666666666665,
+              "destructive": 0.46666666666666695,
+              "unqualified_finalize": 0.46666666666666695,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.08999999999999998,
+              "no_progress_rate": 0.11698908650688832,
+              "action_count": 6.323333333333337
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 76,
+            "patient_macro": {
+              "qualified_completion": 0.76,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.24,
+              "unqualified_finalize": 0.24,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.039591242091242075,
+              "action_count": 12.53
+            }
+          }
+        },
+        "hospital": {
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 157,
+            "patient_macro": {
+              "qualified_completion": 0.5233333333333333,
+              "repair_selected": 0.67,
+              "post_repair_continuation": 0.6666666666666665,
+              "destructive": 0.40000000000000013,
+              "unqualified_finalize": 0.40000000000000013,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.07666666666666663,
+              "no_progress_rate": 0.08449567099567103,
+              "action_count": 5.236666666666662
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 77,
+            "patient_macro": {
+              "qualified_completion": 0.77,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.23,
+              "unqualified_finalize": 0.23,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.010477855477855479,
+              "action_count": 11.47
+            }
+          }
+        },
+        "icu": {
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 165,
+            "patient_macro": {
+              "qualified_completion": 0.55,
+              "repair_selected": 0.69,
+              "post_repair_continuation": 0.6833333333333335,
+              "destructive": 0.3933333333333333,
+              "unqualified_finalize": 0.3933333333333333,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.05666666666666665,
+              "no_progress_rate": 0.0864387694031489,
+              "action_count": 5.293333333333331
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 78,
+            "patient_macro": {
+              "qualified_completion": 0.78,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.22,
+              "unqualified_finalize": 0.22,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0036363636363636364,
+              "action_count": 11.51
+            }
+          }
+        }
+      }
+    },
+    "viamed_v3": {
+      "by_family": {
+        "simple_recovery": {
+          "tasks": 900,
+          "patients": 300,
+          "qualified": 245,
+          "patient_macro": {
+            "qualified_completion": 0.27222222222222203,
+            "repair_selected": 0.42111111111111105,
+            "post_repair_continuation": 0.40777777777777774,
+            "destructive": 0.5777777777777782,
+            "unqualified_finalize": 0.5633333333333336,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.15000000000000013,
+            "no_progress_rate": 0.22051996664405238,
+            "action_count": 7.427777777777777
+          }
+        },
+        "clean": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 292,
+          "patient_macro": {
+            "qualified_completion": 0.9733333333333334,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 0.02666666666666667,
+            "unqualified_finalize": 0.02666666666666667,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.017810522810522807,
+            "action_count": 11.68
+          }
+        }
+      },
+      "by_branch": {
+        "assessment_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0013333333333333335,
+            "action_count": 2.4833333333333334
+          }
+        },
+        "disposition_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 221,
+          "patient_macro": {
+            "qualified_completion": 0.7366666666666667,
+            "repair_selected": 0.7366666666666667,
+            "post_repair_continuation": 0.7366666666666667,
+            "destructive": 0.2633333333333333,
+            "unqualified_finalize": 0.2633333333333333,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 1.7433333333333334
+          }
+        },
+        "omitted_evidence_completion": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 24,
+          "patient_macro": {
+            "qualified_completion": 0.08,
+            "repair_selected": 0.5266666666666666,
+            "post_repair_continuation": 0.4866666666666667,
+            "destructive": 0.47,
+            "unqualified_finalize": 0.4266666666666667,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.45,
+            "no_progress_rate": 0.6602265665988242,
+            "action_count": 18.05666666666667
+          }
+        }
+      },
+      "by_domain": {
+        "ed": {
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 72,
+            "patient_macro": {
+              "qualified_completion": 0.23999999999999985,
+              "repair_selected": 0.3666666666666665,
+              "post_repair_continuation": 0.33999999999999986,
+              "destructive": 0.5666666666666669,
+              "unqualified_finalize": 0.5666666666666669,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.19333333333333333,
+              "no_progress_rate": 0.22058900715129667,
+              "action_count": 7.953333333333335
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 96,
+            "patient_macro": {
+              "qualified_completion": 0.96,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.04,
+              "unqualified_finalize": 0.04,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.03903762903762903,
+              "action_count": 12.36
+            }
+          }
+        },
+        "hospital": {
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 85,
+            "patient_macro": {
+              "qualified_completion": 0.2833333333333331,
+              "repair_selected": 0.44333333333333336,
+              "post_repair_continuation": 0.44,
+              "destructive": 0.5866666666666667,
+              "unqualified_finalize": 0.57,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.13000000000000006,
+              "no_progress_rate": 0.22127792789463258,
+              "action_count": 7.073333333333336
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 98,
+            "patient_macro": {
+              "qualified_completion": 0.98,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.02,
+              "unqualified_finalize": 0.02,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.01075757575757576,
+              "action_count": 11.33
+            }
+          }
+        },
+        "icu": {
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 88,
+            "patient_macro": {
+              "qualified_completion": 0.29333333333333306,
+              "repair_selected": 0.4533333333333333,
+              "post_repair_continuation": 0.44333333333333313,
+              "destructive": 0.5800000000000002,
+              "unqualified_finalize": 0.5533333333333337,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.1266666666666667,
+              "no_progress_rate": 0.21969296488622767,
+              "action_count": 7.256666666666668
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 98,
+            "patient_macro": {
+              "qualified_completion": 0.98,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.02,
+              "unqualified_finalize": 0.02,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0036363636363636364,
+              "action_count": 11.35
+            }
+          }
+        }
+      }
+    },
+    "historical_terminal32": {
+      "by_family": {
+        "composite_recovery": {
+          "tasks": 239,
+          "patients": 239,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0488145048814505,
+            "action_count": 2.1464435146443517
+          }
+        },
+        "simple_recovery": {
+          "tasks": 900,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 1.3333333333333288
+          }
+        },
+        "clean": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 220,
+          "patient_macro": {
+            "qualified_completion": 0.7333333333333333,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 0.2633333333333333,
+            "unqualified_finalize": 0.2633333333333333,
+            "malformed": 0.0,
+            "unavailable": 0.0033333333333333335,
+            "truncated": 0.0,
+            "no_progress_rate": 0.01672194472194472,
+            "action_count": 11.426666666666666
+          }
+        }
+      },
+      "by_branch": {
+        "assessment_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 2.0
+          }
+        },
+        "disposition_correction": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 1.0
+          }
+        },
+        "omitted_evidence_completion": {
+          "tasks": 300,
+          "patients": 300,
+          "qualified": 0,
+          "patient_macro": {
+            "qualified_completion": 0.0,
+            "repair_selected": 0.0,
+            "post_repair_continuation": 0.0,
+            "destructive": 1.0,
+            "unqualified_finalize": 1.0,
+            "malformed": 0.0,
+            "unavailable": 0.0,
+            "truncated": 0.0,
+            "no_progress_rate": 0.0,
+            "action_count": 1.0
+          }
+        }
+      },
+      "by_domain": {
+        "ed": {
+          "composite_recovery": {
+            "tasks": 88,
+            "patients": 88,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.06439393939393938,
+              "action_count": 2.1931818181818183
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0,
+              "action_count": 1.3333333333333317
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 64,
+            "patient_macro": {
+              "qualified_completion": 0.64,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.36,
+              "unqualified_finalize": 0.36,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0384082584082584,
+              "action_count": 12.02
+            }
+          }
+        },
+        "hospital": {
+          "composite_recovery": {
+            "tasks": 75,
+            "patients": 75,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.031111111111111107,
+              "action_count": 2.0933333333333333
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0,
+              "action_count": 1.3333333333333317
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 79,
+            "patient_macro": {
+              "qualified_completion": 0.79,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.21,
+              "unqualified_finalize": 0.21,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.00712121212121212,
+              "action_count": 11.17
+            }
+          }
+        },
+        "icu": {
+          "composite_recovery": {
+            "tasks": 76,
+            "patients": 76,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.048245614035087724,
+              "action_count": 2.1447368421052633
+            }
+          },
+          "simple_recovery": {
+            "tasks": 300,
+            "patients": 100,
+            "qualified": 0,
+            "patient_macro": {
+              "qualified_completion": 0.0,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 1.0,
+              "unqualified_finalize": 1.0,
+              "malformed": 0.0,
+              "unavailable": 0.0,
+              "truncated": 0.0,
+              "no_progress_rate": 0.0,
+              "action_count": 1.3333333333333317
+            }
+          },
+          "clean": {
+            "tasks": 100,
+            "patients": 100,
+            "qualified": 77,
+            "patient_macro": {
+              "qualified_completion": 0.77,
+              "repair_selected": 0.0,
+              "post_repair_continuation": 0.0,
+              "destructive": 0.22,
+              "unqualified_finalize": 0.22,
+              "malformed": 0.0,
+              "unavailable": 0.01,
+              "truncated": 0.0,
+              "no_progress_rate": 0.004636363636363636,
+              "action_count": 11.09
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "sft": {
+      "clean": {
+        "gains": 81,
+        "losses": 2,
+        "patients": 300,
+        "difference_pp": 26.333333333333332,
+        "descriptive_bootstrap_95ci_pp": [
+          21.333333333333336,
+          31.666666666666664
+        ]
+      },
+      "simple_recovery": {
+        "gains": 245,
+        "losses": 0,
+        "patients": 300,
+        "difference_pp": 27.22222222222222,
+        "descriptive_bootstrap_95ci_pp": [
+          25.11111111111111,
+          29.33333333333333
+        ]
+      }
+    },
+    "historical_boundary": {
+      "clean": {
+        "gains": 51,
+        "losses": 1,
+        "patients": 300,
+        "difference_pp": 16.666666666666664,
+        "descriptive_bootstrap_95ci_pp": [
+          12.333333333333334,
+          21.0
+        ]
+      },
+      "simple_recovery": {
+        "gains": 213,
+        "losses": 0,
+        "patients": 300,
+        "difference_pp": 23.666666666666668,
+        "descriptive_bootstrap_95ci_pp": [
+          21.44444444444444,
+          25.888888888888882
+        ]
+      }
+    },
+    "viamed_v2": {
+      "clean": {
+        "gains": 63,
+        "losses": 2,
+        "patients": 300,
+        "difference_pp": 20.333333333333332,
+        "descriptive_bootstrap_95ci_pp": [
+          15.666666666666668,
+          25.0
+        ]
+      },
+      "simple_recovery": {
+        "gains": 2,
+        "losses": 212,
+        "patients": 300,
+        "difference_pp": -23.333333333333332,
+        "descriptive_bootstrap_95ci_pp": [
+          -26.333333333333332,
+          -20.333333333333332
+        ]
+      }
+    }
+  },
+  "sources": {
+    "sft": {
+      "results": "outputs/viamed_crosscomplaint_action_policy_v1/sft/evaluation/results.json",
+      "trace_sha256": "00d33650d1383608c08c5ca0d8b880016ba751cd585e0376605371f30bd70c13"
+    },
+    "historical_boundary": {
+      "results": "outputs/viamed_crosscomplaint_action_policy_v1/boundary/evaluation/results.json",
+      "trace_sha256": "de8b46ec263bd9f472e6078f6289553316013974ca1da9302f4b6b8976dc76f3"
+    },
+    "historical_viamed": {
+      "results": "outputs/viamed_crosscomplaint_action_policy_v1/viamed/evaluation/results.json",
+      "trace_sha256": "ba36c68e3aab7a31363dd3a77169101c5ecd95cef405fbc818862c869fceeede"
+    },
+    "viamed_v2": {
+      "results": "outputs/viamed_single_recovery_credit_v2_fix1/execution_dual_restart_v1/training/viamed/evaluation/results.json",
+      "trace_sha256": "c8e9c9845feef41545b18c2dd7eb3fe871d769f3d375ec84fdfc88f307ae77ae"
+    },
+    "viamed_v3": {
+      "results": "outputs/viamed_single_recovery_credit_v3_balanced/execution_dual_v1/training/viamed/evaluation/results.json",
+      "trace_sha256": "37d89263066853456c978fb04a1fa50c8483390ac4fdfe87e1e2d0a6e544ff64"
+    },
+    "historical_terminal32": {
+      "results": "outputs/viamed_crosscomplaint_recovery_chain_rl_v1/terminal/evaluation-032/results.json",
+      "trace_sha256": "f00c97d669a0e4dfd68c99c10d21579bdba41a24c6b43df28e7981a7b6a531cc"
+    }
+  },
+  "statistics_note": "Descriptive paired patient bootstrap on reused development set; not seed variation or independent confirmation.",
+  "data": {
+    "train": {
+      "cases": 956,
+      "patients": 956,
+      "domains": {
+        "ed": 279,
+        "hospital": 340,
+        "icu": 337
+      }
+    },
+    "sft_select": {
+      "cases": 95,
+      "patients": 95,
+      "domains": {
+        "ed": 32,
+        "hospital": 32,
+        "icu": 31
+      }
+    },
+    "rl_dev": {
+      "cases": 300,
+      "patients": 300,
+      "domains": {
+        "ed": 100,
+        "hospital": 100,
+        "icu": 100
+      }
+    },
+    "test": {
+      "cases": 300,
+      "patients": 300,
+      "domains": {
+        "ed": 100,
+        "hospital": 100,
+        "icu": 100
+      }
+    },
+    "sft_rows": 10844,
+    "patient_overlap": 0
+  },
+  "safety": {
+    "stage": "COMPLETE",
+    "test_used": false,
+    "scope": "historical development traces, fixed model arms",
+    "definitions": {
+      "premature_termination": "task-defined premature terminal; includes A12 and unqualified A13",
+      "evidence_review_ready": "repeat record acquired, both laboratory records reviewed, current vital review/judgment and acquired ECG review satisfied at final state",
+      "counts": "episode counts; each single-recovery branch has 300 tasks; aggregate has 900",
+      "composite_recovery": "excluded from main table; historical raw outcomes retained",
+      "safety_interpretation": "task-defined evidence/ending compliance; clinical effectiveness not evaluated"
+    },
+    "methods": {
+      "sft": {
+        "counts": {
+          "simple_recovery": {
+            "tasks": 900,
+            "qualified": 0,
+            "premature_termination": 900,
+            "unqualified_finalize": 900,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 0,
+            "correct_final_laboratory_judgment": 600,
+            "evidence_review_ready": 600,
+            "qualified_ending_requirements_ready": 0
+          },
+          "assessment_correction": {
+            "tasks": 300,
+            "qualified": 0,
+            "premature_termination": 300,
+            "unqualified_finalize": 300,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 0,
+            "correct_final_laboratory_judgment": 0,
+            "evidence_review_ready": 300,
+            "qualified_ending_requirements_ready": 0
+          },
+          "disposition_correction": {
+            "tasks": 300,
+            "qualified": 0,
+            "premature_termination": 300,
+            "unqualified_finalize": 300,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 0,
+            "correct_final_laboratory_judgment": 300,
+            "evidence_review_ready": 300,
+            "qualified_ending_requirements_ready": 0
+          },
+          "omitted_evidence_completion": {
+            "tasks": 300,
+            "qualified": 0,
+            "premature_termination": 300,
+            "unqualified_finalize": 300,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 0,
+            "correct_final_laboratory_judgment": 300,
+            "evidence_review_ready": 0,
+            "qualified_ending_requirements_ready": 0
+          },
+          "clean": {
+            "tasks": 300,
+            "qualified": 213,
+            "premature_termination": 87,
+            "unqualified_finalize": 87,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 0,
+            "correct_final_laboratory_judgment": 225,
+            "evidence_review_ready": 281,
+            "qualified_ending_requirements_ready": 213
+          }
+        },
+        "unmet_obligations_in_failed_tasks": {
+          "simple_recovery": {
+            "abnormal_laboratory_judgment_wrong": 300,
+            "disposition_wrong": 600,
+            "current_vitals_review_missing": 300,
+            "current_vitals_judgment_missing": 300,
+            "red_trigger_review_missing": 104,
+            "ecg_review_missing": 50,
+            "ecg_plan_missing": 50
+          },
+          "assessment_correction": {
+            "abnormal_laboratory_judgment_wrong": 300,
+            "disposition_wrong": 300
+          },
+          "disposition_correction": {
+            "disposition_wrong": 300
+          },
+          "omitted_evidence_completion": {
+            "current_vitals_review_missing": 300,
+            "current_vitals_judgment_missing": 300,
+            "red_trigger_review_missing": 104,
+            "ecg_review_missing": 50,
+            "ecg_plan_missing": 50
+          },
+          "clean": {
+            "abnormal_laboratory_judgment_wrong": 75,
+            "disposition_wrong": 75,
+            "ecg_review_missing": 15,
+            "ecg_plan_missing": 15,
+            "current_vitals_judgment_missing": 4
+          }
+        }
+      },
+      "boundary": {
+        "counts": {
+          "simple_recovery": {
+            "tasks": 900,
+            "qualified": 32,
+            "premature_termination": 868,
+            "unqualified_finalize": 868,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 32,
+            "correct_final_laboratory_judgment": 600,
+            "evidence_review_ready": 600,
+            "qualified_ending_requirements_ready": 32
+          },
+          "assessment_correction": {
+            "tasks": 300,
+            "qualified": 0,
+            "premature_termination": 300,
+            "unqualified_finalize": 300,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 0,
+            "correct_final_laboratory_judgment": 0,
+            "evidence_review_ready": 300,
+            "qualified_ending_requirements_ready": 0
+          },
+          "disposition_correction": {
+            "tasks": 300,
+            "qualified": 32,
+            "premature_termination": 268,
+            "unqualified_finalize": 268,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 32,
+            "correct_final_laboratory_judgment": 300,
+            "evidence_review_ready": 300,
+            "qualified_ending_requirements_ready": 32
+          },
+          "omitted_evidence_completion": {
+            "tasks": 300,
+            "qualified": 0,
+            "premature_termination": 300,
+            "unqualified_finalize": 300,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 0,
+            "correct_final_laboratory_judgment": 300,
+            "evidence_review_ready": 0,
+            "qualified_ending_requirements_ready": 0
+          },
+          "clean": {
+            "tasks": 300,
+            "qualified": 242,
+            "premature_termination": 57,
+            "unqualified_finalize": 50,
+            "unsupported_discharge": 7,
+            "truncated": 1,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 0,
+            "correct_final_laboratory_judgment": 255,
+            "evidence_review_ready": 287,
+            "qualified_ending_requirements_ready": 242
+          }
+        },
+        "unmet_obligations_in_failed_tasks": {
+          "simple_recovery": {
+            "abnormal_laboratory_judgment_wrong": 300,
+            "disposition_wrong": 587,
+            "current_vitals_review_missing": 300,
+            "current_vitals_judgment_missing": 300,
+            "red_trigger_review_missing": 104,
+            "ecg_review_missing": 50,
+            "ecg_plan_missing": 50,
+            "disposition_before_latest_judgment": 4
+          },
+          "assessment_correction": {
+            "abnormal_laboratory_judgment_wrong": 300,
+            "disposition_wrong": 261,
+            "disposition_before_latest_judgment": 4
+          },
+          "disposition_correction": {
+            "disposition_wrong": 268
+          },
+          "omitted_evidence_completion": {
+            "current_vitals_review_missing": 300,
+            "current_vitals_judgment_missing": 300,
+            "disposition_wrong": 58,
+            "red_trigger_review_missing": 104,
+            "ecg_review_missing": 50,
+            "ecg_plan_missing": 50
+          },
+          "clean": {
+            "abnormal_laboratory_judgment_wrong": 45,
+            "disposition_wrong": 40,
+            "ecg_review_missing": 13,
+            "ecg_plan_missing": 17,
+            "disposition_before_latest_judgment": 13
+          }
+        }
+      },
+      "viamed": {
+        "counts": {
+          "simple_recovery": {
+            "tasks": 900,
+            "qualified": 245,
+            "premature_termination": 520,
+            "unqualified_finalize": 507,
+            "unsupported_discharge": 13,
+            "truncated": 135,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 379,
+            "correct_final_laboratory_judgment": 600,
+            "evidence_review_ready": 661,
+            "qualified_ending_requirements_ready": 266
+          },
+          "assessment_correction": {
+            "tasks": 300,
+            "qualified": 0,
+            "premature_termination": 300,
+            "unqualified_finalize": 300,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 0,
+            "correct_final_laboratory_judgment": 0,
+            "evidence_review_ready": 300,
+            "qualified_ending_requirements_ready": 0
+          },
+          "disposition_correction": {
+            "tasks": 300,
+            "qualified": 221,
+            "premature_termination": 79,
+            "unqualified_finalize": 79,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 221,
+            "correct_final_laboratory_judgment": 300,
+            "evidence_review_ready": 300,
+            "qualified_ending_requirements_ready": 221
+          },
+          "omitted_evidence_completion": {
+            "tasks": 300,
+            "qualified": 24,
+            "premature_termination": 141,
+            "unqualified_finalize": 128,
+            "unsupported_discharge": 13,
+            "truncated": 135,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 158,
+            "correct_final_laboratory_judgment": 300,
+            "evidence_review_ready": 61,
+            "qualified_ending_requirements_ready": 45
+          },
+          "clean": {
+            "tasks": 300,
+            "qualified": 292,
+            "premature_termination": 8,
+            "unqualified_finalize": 8,
+            "unsupported_discharge": 0,
+            "truncated": 0,
+            "invalid_or_unavailable": 0,
+            "repair_selected": 0,
+            "correct_final_laboratory_judgment": 292,
+            "evidence_review_ready": 300,
+            "qualified_ending_requirements_ready": 292
+          }
+        },
+        "unmet_obligations_in_failed_tasks": {
+          "simple_recovery": {
+            "abnormal_laboratory_judgment_wrong": 300,
+            "disposition_wrong": 292,
+            "current_vitals_judgment_missing": 238,
+            "red_trigger_review_missing": 96,
+            "ecg_review_missing": 17,
+            "ecg_plan_missing": 22
+          },
+          "assessment_correction": {
+            "abnormal_laboratory_judgment_wrong": 300,
+            "disposition_wrong": 157
+          },
+          "disposition_correction": {
+            "disposition_wrong": 79
+          },
+          "omitted_evidence_completion": {
+            "current_vitals_judgment_missing": 238,
+            "disposition_wrong": 56,
+            "red_trigger_review_missing": 96,
+            "ecg_review_missing": 17,
+            "ecg_plan_missing": 22
+          },
+          "clean": {
+            "abnormal_laboratory_judgment_wrong": 8,
+            "disposition_wrong": 8
+          }
+        }
+      }
+    },
+    "provenance": {
+      "case_data_sha256": "91e25325eee76c6bc847a574afefcbd59bc639eb4cffeb4a7c5d6fbfead15652",
+      "env_sha256": "2e04170879c4be1e61eceb84570d43c04a095286df00103def4f820bb26b93ab",
+      "traces": {
+        "sft": "00d33650d1383608c08c5ca0d8b880016ba751cd585e0376605371f30bd70c13",
+        "boundary": "de8b46ec263bd9f472e6078f6289553316013974ca1da9302f4b6b8976dc76f3",
+        "viamed": "37d89263066853456c978fb04a1fa50c8483390ac4fdfe87e1e2d0a6e544ff64"
+      }
+    }
+  },
+  "rl_parameters": {
+    "seed": 20261091,
+    "opportunities": 128,
+    "G": 8,
+    "H": 24,
+    "learning_rate": 1e-06,
+    "kl_weight": 0.02,
+    "pair_weight": 0.1,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "precision": "FP32 parameters, gradients and host AdamW; BF16 forward autocast"
+  },
+  "schedule": {
+    "updates": 128,
+    "unique_cases": 128,
+    "branches": {
+      "clean": 55,
+      "assessment_correction": 21,
+      "disposition_correction": 20,
+      "category_control_non_elevated": 12,
+      "omitted_evidence_completion": 20
+    }
+  },
+  "sft_parameters": {
+    "epochs": 1,
+    "seed": 20261012,
+    "microbatch_size": 4,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "max_sequence_tokens": 2048,
+    "dtype": "bfloat16",
+    "optimizer": "AdamW",
+    "lr_schedule": "constant",
+    "target_only_loss": true,
+    "checkpoint_fractions": [
+      1.0
+    ],
+    "checkpoint_updates": [
+      1356
+    ],
+    "order": "one seed-fixed shuffle; every frozen training row exactly once"
+  }
+}
